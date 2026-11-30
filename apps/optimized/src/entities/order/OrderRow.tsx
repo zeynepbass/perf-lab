@@ -8,6 +8,7 @@ import {
   type OrderStatus,
 } from '@perf-lab/data';
 import { Badge, RenderProbe } from '@perf-lab/ui';
+import { memo } from 'react';
 
 export const orderGridStyles =
   'grid min-w-[56rem] grid-cols-[7rem_minmax(10rem,1fr)_8rem_6rem_9rem_8rem_8rem] items-center gap-x-4 px-(--cell-x)';
@@ -40,7 +41,9 @@ export function OrderHeader() {
   );
 }
 
-export function OrderRow({ order, rowIndex }: { order: Order; rowIndex: number }) {
+type OrderRowProps = { order: Order; rowIndex: number };
+
+export const OrderRow = memo(function OrderRow({ order, rowIndex }: OrderRowProps) {
   return (
     <RenderProbe id="order-row">
       <div
@@ -68,4 +71,4 @@ export function OrderRow({ order, rowIndex }: { order: Order; rowIndex: number }
       </div>
     </RenderProbe>
   );
-}
+});

@@ -1,9 +1,9 @@
 import { loadProducts } from '@/entities/product/api';
+import { FavoriteToggle } from '@/features/favorite-toggle/FavoriteToggle';
 import { ProductCard } from '@/entities/product/ProductCard';
 import { ProductImage } from '@/entities/product/ProductImage';
 import { NotFoundPage } from '@/pages/not-found/NotFoundPage';
 import { routes } from '@/shared/config/routes';
-import { useAppState } from '@/shared/lib/appState';
 import { LoadError } from '@/shared/lib/LoadError';
 import { useRemoteData } from '@/shared/lib/useRemoteData';
 import { useRouteParams } from '@/shared/lib/useRouteParams';
@@ -18,6 +18,7 @@ import {
   productIdSchema,
 } from '@perf-lab/data';
 import { Badge, Button, Icon, Skeleton } from '@perf-lab/ui';
+import { useMemo } from 'react';
 import { Link } from 'react-router';
 import { z } from 'zod';
 
@@ -26,7 +27,16 @@ const paramsSchema = z.object({ productId: productIdSchema });
 export default function ProductPage() {
   const params = useRouteParams(paramsSchema);
   const products = useRemoteData(loadProducts);
-  const { favorites, toggleFavorite } = useAppState();
+
+  const productId = params?.productId;
+  const product = useMemo(
+    () => products.data?.find(({ id }) => id === productId),
+    [products.data, productId],
+  );
+  const related = useMemo(
+    () => (product && products.data ? findRelatedProducts(products.data, product) : []),
+    [products.data, product],
+  );
 
   if (!params) return <NotFoundPage />;
   if (products.status === 'error') return <LoadError onRetry={products.retry} />;
@@ -43,10 +53,7 @@ export default function ProductPage() {
     );
   }
 
-  const product = products.data.find(({ id }) => id === params.productId);
   if (!product) return <NotFoundPage />;
-  const related = findRelatedProducts(products.data, product);
-  const isFavorite = favorites.includes(product.id);
 
   return (
     <article>
@@ -107,14 +114,7 @@ export default function ProductPage() {
               </div>
             ))}
           </dl>
-          <Button
-            intent="primary"
-            aria-pressed={isFavorite}
-            onClick={() => toggleFavorite(product.id)}
-          >
-            <Icon name="star" className="size-4" />
-            {isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle'}
-          </Button>
+          <FavoriteToggle productId={product.id} />
         </div>
       </div>
       <section aria-labelledby="related-heading" className="mt-10">
@@ -124,11 +124,7 @@ export default function ProductPage() {
         <ul className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
           {related.map((item) => (
             <li key={item.id}>
-              <ProductCard
-                product={item}
-                isFavorite={favorites.includes(item.id)}
-                onToggleFavorite={() => toggleFavorite(item.id)}
-              />
+              <ProductCard product={item} />
             </li>
           ))}
         </ul>

@@ -4,6 +4,7 @@ import { VirtualOrderTable } from '@/features/order-table/VirtualOrderTable';
 import { totalsBy } from '@/entities/order/totalsBy';
 import { LoadError } from '@/shared/lib/LoadError';
 import { useRemoteData } from '@/shared/lib/useRemoteData';
+import { useUrlFilters } from '@/shared/lib/useUrlFilters';
 import {
   filterOrders,
   formatCompactCurrency,
@@ -13,7 +14,7 @@ import {
   REFERENCE_DATE,
   summarizeOrders,
   writeOrderFilters,
-  type OrderFilters,
+  type Order,
 } from '@perf-lab/data';
 import {
   BarList,
@@ -24,18 +25,26 @@ import {
   SkeletonGrid,
   StateMessage,
 } from '@perf-lab/ui';
-import { useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useMemo } from 'react';
+
+const filterCodec = { read: readOrderFilters, write: writeOrderFilters };
+const noOrders: readonly Order[] = [];
 
 export default function DashboardPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
   const orders = useRemoteData(loadOrders);
-  const [filters, setFilters] = useState(() => readOrderFilters(searchParams));
+  const { filters, changeFilters } = useUrlFilters(filterCodec);
 
-  const changeFilters = (patch: Partial<OrderFilters>) => {
-    setFilters({ ...filters, ...patch });
-    setSearchParams(writeOrderFilters({ ...filters, ...patch }), { replace: true });
-  };
+  const allOrders = orders.data ?? noOrders;
+  const matches = useMemo(
+    () => filterOrders(allOrders, filters, REFERENCE_DATE),
+    [allOrders, filters],
+  );
+  const summary = useMemo(
+    () => summarizeOrders(matches, filters.period, REFERENCE_DATE),
+    [matches, filters.period],
+  );
+  const regionTotals = useMemo(() => totalsBy(matches, 'region'), [matches]);
+  const channelTotals = useMemo(() => totalsBy(matches, 'channel'), [matches]);
 
   if (orders.status === 'error') return <LoadError onRetry={orders.retry} />;
 
@@ -54,9 +63,6 @@ export default function DashboardPage() {
       </>
     );
   }
-
-  const matches = filterOrders(orders.data, filters, REFERENCE_DATE);
-  const summary = summarizeOrders(matches, filters.period, REFERENCE_DATE);
 
   return (
     <>
@@ -90,14 +96,14 @@ export default function DashboardPage() {
         </Panel>
         <Panel title="Bölge">
           <BarList
-            data={totalsBy(matches, 'region')}
+            data={regionTotals}
             formatValue={formatCompactCurrency}
             label="Bölgelere göre ciro"
           />
         </Panel>
         <Panel title="Kanal">
           <BarList
-            data={totalsBy(matches, 'channel')}
+            data={channelTotals}
             formatValue={formatCompactCurrency}
             label="Kanallara göre ciro"
           />
