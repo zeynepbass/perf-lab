@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useLocation, useSearchParams } from 'react-router';
+
+const ownNavigation = { source: 'url-filters' };
 
 type FilterCodec<Filters> = {
   read: (params: URLSearchParams) => Filters;
@@ -12,22 +14,24 @@ export function useUrlFilters<Filters extends object>({ read, write }: FilterCod
   const publish = useRef(setSearchParams);
   const published = useRef(searchParams.toString());
   const search = searchParams.toString();
+  const { state } = useLocation();
+  const isOwnNavigation = state?.source === ownNavigation.source;
 
   useEffect(() => {
     publish.current = setSearchParams;
   }, [setSearchParams]);
 
   useEffect(() => {
-    if (search === published.current) return;
+    if (isOwnNavigation || search === published.current) return;
     published.current = search;
     setFilters(read(new URLSearchParams(search)));
-  }, [search, read]);
+  }, [search, read, isOwnNavigation]);
 
   useEffect(() => {
     const next = write(filters);
     if (next.toString() === published.current) return;
     published.current = next.toString();
-    publish.current(next, { replace: true });
+    publish.current(next, { replace: true, state: ownNavigation });
   }, [filters, write]);
 
   const changeFilters = useCallback((patch: Partial<Filters>) => {
