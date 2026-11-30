@@ -23,7 +23,7 @@ import { z } from 'zod';
 
 const paramsSchema = z.object({ productId: productIdSchema });
 
-export function ProductPage() {
+export default function ProductPage() {
   const params = useRouteParams(paramsSchema);
   const products = useRemoteData(loadProducts);
   const { favorites, toggleFavorite } = useAppState();

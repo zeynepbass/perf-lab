@@ -20,7 +20,7 @@ async function loadDataset() {
   return { orders, products };
 }
 
-export function ComputePage() {
+export default function ComputePage() {
   const dataset = useRemoteData(loadDataset);
   const [dimension, setDimension] = useState<GroupDimension>('category');
   const [resamples, setResamples] = useState<ResampleCount>('200');

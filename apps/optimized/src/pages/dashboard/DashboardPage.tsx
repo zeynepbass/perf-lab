@@ -1,20 +1,18 @@
 import { loadOrders } from '@/entities/order/api';
 import { OrderFilterFields } from '@/features/order-filters/OrderFilterFields';
 import { VirtualOrderTable } from '@/features/order-table/VirtualOrderTable';
+import { totalsBy } from '@/entities/order/totalsBy';
 import { LoadError } from '@/shared/lib/LoadError';
 import { useRemoteData } from '@/shared/lib/useRemoteData';
 import {
-  channelLabels,
   filterOrders,
   formatCompactCurrency,
   formatInteger,
   formatPercent,
   readOrderFilters,
   REFERENCE_DATE,
-  regionLabels,
   summarizeOrders,
   writeOrderFilters,
-  type Order,
   type OrderFilters,
 } from '@perf-lab/data';
 import {
@@ -26,21 +24,10 @@ import {
   SkeletonGrid,
   StateMessage,
 } from '@perf-lab/ui';
-import _ from 'lodash';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 
-function totalsBy(orders: readonly Order[], key: 'region' | 'channel') {
-  const labels: Record<string, string> = key === 'region' ? regionLabels : channelLabels;
-  return _.chain(orders)
-    .filter(({ status }) => status !== 'cancelled')
-    .groupBy(key)
-    .map((group, id) => ({ id, label: labels[id] ?? id, value: _.sumBy(group, 'total') }))
-    .orderBy('value', 'desc')
-    .value();
-}
-
-export function DashboardPage() {
+export default function DashboardPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const orders = useRemoteData(loadOrders);
   const [filters, setFilters] = useState(() => readOrderFilters(searchParams));

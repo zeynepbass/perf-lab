@@ -2,7 +2,7 @@ import { PreferenceFields } from '@/features/preferences/PreferenceFields';
 import { useAppState } from '@/shared/lib/appState';
 import { PageHeader } from '@perf-lab/ui';
 
-export function SettingsPage() {
+export default function SettingsPage() {
   const { settings, changeSettings } = useAppState();
   return (
     <>

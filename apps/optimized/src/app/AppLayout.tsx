@@ -9,7 +9,9 @@ import {
   RenderProbe,
   type IconName,
 } from '@perf-lab/ui';
+import { Suspense } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
+import { PageFallback } from './PageFallback';
 
 export function AppLayout() {
   const { favorites } = useAppState();
@@ -45,7 +47,9 @@ export function AppLayout() {
         }
       >
         <ErrorBoundary key={pathname}>
-          <Outlet />
+          <Suspense fallback={<PageFallback />}>
+            <Outlet />
+          </Suspense>
         </ErrorBoundary>
       </AppFrame>
     </RenderProbe>
