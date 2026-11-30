@@ -6,9 +6,18 @@
     "gzip": true
   },
   {
-    "name": "optimized / toplam JS",
-    "path": "apps/optimized/dist/assets/*.js",
-    "limit": "230 kB",
+    "name": "optimized / uygulama JS",
+    "path": [
+      "apps/optimized/dist/assets/*.js",
+      "!apps/optimized/dist/assets/*.worker-*.js"
+    ],
+    "limit": "225 kB",
+    "gzip": true
+  },
+  {
+    "name": "optimized / worker",
+    "path": "apps/optimized/dist/assets/*.worker-*.js",
+    "limit": "35 kB",
     "gzip": true
   },
   {
