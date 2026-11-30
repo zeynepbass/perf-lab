@@ -11,7 +11,9 @@ export function useRemoteData<Data>(load: () => Promise<Data>) {
 
   useEffect(() => {
     let active = true;
-    setState({ status: 'loading', data: null });
+    setState((current) =>
+      current.status === 'ready' ? current : { status: 'loading', data: null },
+    );
     load().then(
       (data) => active && setState({ status: 'ready', data }),
       () => active && setState({ status: 'error', data: null }),
