@@ -3,30 +3,33 @@ import {
   brands,
   categoryIds,
   categoryLabels,
-  countByCategory,
   formatCurrency,
   formatInteger,
   PRICE_LIMIT,
   type CatalogFilters,
-  type Product,
+  type CategoryId,
 } from '@perf-lab/data';
 import { Button, CheckboxField, RangeSlider, RenderProbe } from '@perf-lab/ui';
+import { memo } from 'react';
+
+export type CatalogSelection = Pick<
+  CatalogFilters,
+  'categories' | 'brands' | 'minPrice' | 'maxPrice' | 'inStock'
+>;
 
 type CatalogFilterFieldsProps = {
-  products: readonly Product[];
-  filters: CatalogFilters;
-  onChange: (patch: Partial<CatalogFilters>) => void;
+  counts: Record<CategoryId, number>;
+  selection: CatalogSelection;
+  onChange: (patch: Partial<CatalogSelection>) => void;
   onReset: () => void;
 };
 
-export function CatalogFilterFields({
-  products,
-  filters,
+export const CatalogFilterFields = memo(function CatalogFilterFields({
+  counts,
+  selection,
   onChange,
   onReset,
 }: CatalogFilterFieldsProps) {
-  const counts = countByCategory(products);
-
   return (
     <RenderProbe id="catalog-filters">
       <div className="grid gap-6">
@@ -37,9 +40,9 @@ export function CatalogFilterFields({
               key={category}
               label={categoryLabels[category]}
               hint={formatInteger(counts[category])}
-              checked={filters.categories.includes(category)}
+              checked={selection.categories.includes(category)}
               onCheckedChange={() =>
-                onChange({ categories: toggleItem(filters.categories, category) })
+                onChange({ categories: toggleItem(selection.categories, category) })
               }
             />
           ))}
@@ -50,8 +53,8 @@ export function CatalogFilterFields({
             <CheckboxField
               key={brand}
               label={brand}
-              checked={filters.brands.includes(brand)}
-              onCheckedChange={() => onChange({ brands: toggleItem(filters.brands, brand) })}
+              checked={selection.brands.includes(brand)}
+              onCheckedChange={() => onChange({ brands: toggleItem(selection.brands, brand) })}
             />
           ))}
         </fieldset>
@@ -62,18 +65,18 @@ export function CatalogFilterFields({
             min={0}
             max={PRICE_LIMIT}
             step={500}
-            value={[filters.minPrice, filters.maxPrice]}
+            value={[selection.minPrice, selection.maxPrice]}
             onValueChange={([minPrice, maxPrice]) => onChange({ minPrice, maxPrice })}
             formatValue={formatCurrency}
           />
         </fieldset>
         <CheckboxField
           label="Yalnızca stoktakiler"
-          checked={filters.inStock}
+          checked={selection.inStock}
           onCheckedChange={(inStock) => onChange({ inStock })}
         />
         <Button onClick={onReset}>Filtreleri temizle</Button>
       </div>
     </RenderProbe>
   );
-}
+});

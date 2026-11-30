@@ -6,17 +6,7 @@ import { columnsFor, estimateRowHeight, GRID_GAP } from './gridGeometry';
 
 const OVERSCAN_ROWS = 2;
 
-type VirtualProductGridProps = {
-  products: readonly Product[];
-  favorites: readonly string[];
-  onToggleFavorite: (id: string) => void;
-};
-
-export function VirtualProductGrid({
-  products,
-  favorites,
-  onToggleFavorite,
-}: VirtualProductGridProps) {
+export function VirtualProductGrid({ products }: { products: readonly Product[] }) {
   const { elementRef, width } = useElementWidth<HTMLDivElement>();
   const columns = columnsFor(width);
   const rows = useWindowVirtualizer({
@@ -49,11 +39,7 @@ export function VirtualProductGrid({
         >
           {products.slice(index * columns, (index + 1) * columns).map((product) => (
             <div key={product.id} role="listitem">
-              <ProductCard
-                product={product}
-                isFavorite={favorites.includes(product.id)}
-                onToggleFavorite={() => onToggleFavorite(product.id)}
-              />
+              <ProductCard product={product} />
             </div>
           ))}
         </div>
