@@ -20,6 +20,8 @@ const INPUTS = [
   'pnpm-lock.yaml',
 ];
 
+const RESPONSIVE_WIDTHS = [320, 640, 960, 1280];
+
 const FULL_FONTS = [
   ...['Regular', 'Medium', 'SemiBold', 'Bold'].map((weight) => ({
     source: join(geistFonts, `Geist-${weight}.ttf`),
@@ -33,7 +35,7 @@ const FULL_FONTS = [
 
 const APP_ASSETS = {
   naive: ['data', 'images/full', 'fonts/full'],
-  optimized: ['data', 'images/full', 'fonts/full'],
+  optimized: ['data', 'images/responsive', 'fonts/full'],
 };
 
 function fingerprint() {
@@ -74,10 +76,20 @@ async function renderPhoto(name) {
     .toBuffer();
 }
 
+async function writeResponsiveImages(name, photo) {
+  for (const width of RESPONSIVE_WIDTHS) {
+    const resized = await sharp(photo).resize(width).png().toBuffer();
+    const base = `images/responsive/${name}-${width}`;
+    writeAsset(`${base}.avif`, await sharp(resized).avif({ quality: 48, effort: 4 }).toBuffer());
+    writeAsset(`${base}.webp`, await sharp(resized).webp({ quality: 70 }).toBuffer());
+  }
+}
+
 async function writeImages() {
   for (const name of artworkNames) {
     const photo = await renderPhoto(name);
     writeAsset(`images/full/${name}.jpg`, await sharp(photo).jpeg({ quality: 94 }).toBuffer());
+    await writeResponsiveImages(name, photo);
   }
 }
 
