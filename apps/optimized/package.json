@@ -13,6 +13,7 @@
     "@perf-lab/config": "workspace:*",
     "@perf-lab/data": "workspace:*",
     "@perf-lab/ui": "workspace:*",
+    "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-virtual": "^3.14.31",
     "comlink": "^4.4.2",
     "react": "^19.3.1",

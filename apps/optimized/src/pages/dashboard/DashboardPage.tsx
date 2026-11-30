@@ -1,8 +1,7 @@
-import { analytics } from '@/entities/order/analytics/analyticsClient';
+import { orderSummaryQuery } from '@/entities/order/queries';
 import { OrderFilterFields } from '@/features/order-filters/OrderFilterFields';
 import { VirtualOrderTable } from '@/features/order-table/VirtualOrderTable';
 import { LoadError } from '@/shared/lib/LoadError';
-import { useRemoteData } from '@/shared/lib/useRemoteData';
 import { useUrlFilters } from '@/shared/lib/useUrlFilters';
 import {
   formatCompactCurrency,
@@ -20,20 +19,19 @@ import {
   SkeletonGrid,
   StateMessage,
 } from '@perf-lab/ui';
-import { useCallback } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 const filterCodec = { read: readOrderFilters, write: writeOrderFilters };
 
 export default function DashboardPage() {
   const { filters, changeFilters } = useUrlFilters(filterCodec);
-  const loadSummary = useCallback(() => analytics.summarize(filters), [filters]);
-  const summary = useRemoteData(loadSummary);
+  const summary = useQuery(orderSummaryQuery(filters));
 
-  if (summary.status === 'error') return <LoadError onRetry={summary.retry} />;
+  if (summary.isError) return <LoadError onRetry={() => summary.refetch()} />;
 
   const header = <PageHeader title="Siparişler" summary="Son bir yılın 50.000 siparişi" />;
 
-  if (summary.status === 'loading') {
+  if (summary.isPending) {
     return (
       <>
         {header}

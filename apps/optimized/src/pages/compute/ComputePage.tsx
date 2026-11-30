@@ -1,11 +1,12 @@
 import { analytics } from '@/entities/order/analytics/analyticsClient';
 import type { GroupingOutcome } from '@/entities/order/analytics/analyticsApi';
+import { orderDatasetQuery } from '@/entities/order/queries';
 import { GroupingControls } from '@/features/order-grouping/GroupingControls';
 import { GroupingResult } from '@/features/order-grouping/GroupingResult';
 import { LoadError } from '@/shared/lib/LoadError';
-import { useRemoteData } from '@/shared/lib/useRemoteData';
 import { formatInteger, type GroupDimension, type ResampleCount } from '@perf-lab/data';
 import { Badge, PageHeader, SkeletonGrid, StateMessage } from '@perf-lab/ui';
+import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 type GroupingRun =
@@ -36,7 +37,7 @@ function GroupingOutcomeView({ run, onRetry }: { run: GroupingRun; onRetry: () =
 }
 
 export default function ComputePage() {
-  const dataset = useRemoteData(analytics.prepare);
+  const dataset = useQuery(orderDatasetQuery);
   const [dimension, setDimension] = useState<GroupDimension>('category');
   const [resamples, setResamples] = useState<ResampleCount>('200');
   const [run, setRun] = useState<GroupingRun>({ status: 'idle' });
@@ -51,7 +52,7 @@ export default function ComputePage() {
     }
   };
 
-  if (dataset.status === 'error') return <LoadError onRetry={dataset.retry} />;
+  if (dataset.isError) return <LoadError onRetry={() => dataset.refetch()} />;
 
   return (
     <>
@@ -72,7 +73,7 @@ export default function ComputePage() {
         onResamplesChange={setResamples}
         onRun={start}
       />
-      {dataset.status === 'loading' ? (
+      {dataset.isPending ? (
         <GroupingSkeleton label="Veri kümesi yükleniyor" />
       ) : (
         <GroupingOutcomeView run={run} onRetry={start} />

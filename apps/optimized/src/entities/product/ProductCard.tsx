@@ -1,4 +1,5 @@
 import { routes } from '@/shared/config/routes';
+import { prefetchHandlers } from '@/shared/lib/pagePrefetch';
 import { categoryLabels, formatCurrency, type Product } from '@perf-lab/data';
 import { RenderProbe } from '@perf-lab/ui';
 import { memo } from 'react';
@@ -15,7 +16,11 @@ export const ProductCard = memo(function ProductCard({
   return (
     <RenderProbe id="product-card">
       <article className="group relative flex h-full flex-col border border-line bg-surface transition-colors hover:border-line-strong">
-        <Link to={routes.product(product.id)} className="flex flex-1 flex-col">
+        <Link
+          to={routes.product(product.id)}
+          className="flex flex-1 flex-col"
+          {...prefetchHandlers('product')}
+        >
           <ProductImage
             category={product.category}
             alt=""

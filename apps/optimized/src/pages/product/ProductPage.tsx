@@ -1,11 +1,10 @@
-import { loadProducts } from '@/entities/product/api';
+import { productsQuery } from '@/entities/product/queries';
 import { FavoriteToggle } from '@/features/favorite-toggle/FavoriteToggle';
 import { ProductCard } from '@/entities/product/ProductCard';
 import { heroImageSizes, ProductImage } from '@/entities/product/ProductImage';
 import { NotFoundPage } from '@/pages/not-found/NotFoundPage';
 import { routes } from '@/shared/config/routes';
 import { LoadError } from '@/shared/lib/LoadError';
-import { useRemoteData } from '@/shared/lib/useRemoteData';
 import { useRouteParams } from '@/shared/lib/useRouteParams';
 import {
   categoryLabels,
@@ -18,6 +17,7 @@ import {
   productIdSchema,
 } from '@perf-lab/data';
 import { Badge, Button, Icon, Skeleton } from '@perf-lab/ui';
+import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { Link } from 'react-router';
 import { z } from 'zod';
@@ -26,7 +26,7 @@ const paramsSchema = z.object({ productId: productIdSchema });
 
 export default function ProductPage() {
   const params = useRouteParams(paramsSchema);
-  const products = useRemoteData(loadProducts);
+  const products = useQuery(productsQuery);
 
   const productId = params?.productId;
   const product = useMemo(
@@ -39,8 +39,8 @@ export default function ProductPage() {
   );
 
   if (!params) return <NotFoundPage />;
-  if (products.status === 'error') return <LoadError onRetry={products.retry} />;
-  if (products.status === 'loading') {
+  if (products.isError) return <LoadError onRetry={() => products.refetch()} />;
+  if (products.isPending) {
     return (
       <div role="status" aria-label="Ürün yükleniyor" className="grid gap-6 lg:grid-cols-2">
         <Skeleton className="aspect-4/3 w-full" />

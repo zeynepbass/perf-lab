@@ -1,9 +1,8 @@
-import { loadProducts } from '@/entities/product/api';
+import { productsQuery } from '@/entities/product/queries';
 import { CatalogFilterFields } from '@/features/catalog-filters/CatalogFilterFields';
 import { CatalogToolbar } from '@/features/catalog-filters/CatalogToolbar';
 import { VirtualProductGrid } from '@/features/product-grid/VirtualProductGrid';
 import { LoadError } from '@/shared/lib/LoadError';
-import { useRemoteData } from '@/shared/lib/useRemoteData';
 import { useUrlFilters } from '@/shared/lib/useUrlFilters';
 import {
   countByCategory,
@@ -17,13 +16,14 @@ import {
   type Product,
 } from '@perf-lab/data';
 import { Button, PageHeader, SkeletonGrid, StateMessage } from '@perf-lab/ui';
+import { useQuery } from '@tanstack/react-query';
 import { useCallback, useDeferredValue, useMemo } from 'react';
 
 const filterCodec = { read: readCatalogFilters, write: writeCatalogFilters };
 const noProducts: readonly Product[] = [];
 
 export default function CatalogPage() {
-  const products = useRemoteData(loadProducts);
+  const products = useQuery(productsQuery);
   const { filters, changeFilters } = useUrlFilters(filterCodec);
   const resetFilters = useCallback(() => changeFilters(defaultCatalogFilters), [changeFilters]);
 
@@ -42,7 +42,7 @@ export default function CatalogPage() {
     [categories, brands, minPrice, maxPrice, inStock],
   );
 
-  if (products.status === 'error') return <LoadError onRetry={products.retry} />;
+  if (products.isError) return <LoadError onRetry={() => products.refetch()} />;
 
   const filterFields = (
     <CatalogFilterFields
@@ -78,7 +78,7 @@ export default function CatalogPage() {
           aria-busy={isStale}
           className="transition-opacity aria-busy:opacity-60"
         >
-          {products.status === 'loading' ? (
+          {products.isPending ? (
             <SkeletonGrid
               count={12}
               label="Ürünler yükleniyor"

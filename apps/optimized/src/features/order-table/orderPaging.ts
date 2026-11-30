@@ -1,4 +1,4 @@
-export const ORDER_PAGE_SIZE = 100;
+import { ORDER_PAGE_SIZE } from '@/entities/order/queries';
 
 export function pagesInRange(first: number, last: number) {
   const from = Math.floor(first / ORDER_PAGE_SIZE);
