@@ -10,7 +10,11 @@ const score = new Intl.NumberFormat('tr-TR', {
   maximumFractionDigits: 3,
 });
 
+const EVENT_TIMING_FLOOR = 16;
+
 const formatters = {
+  inp: (value) =>
+    value < EVENT_TIMING_FLOOR ? `< ${EVENT_TIMING_FLOOR} ms` : `${integer.format(value)} ms`,
   ms: (value) => `${integer.format(value)} ms`,
   kb: (value) => `${decimal.format(value)} KB`,
   count: (value) => integer.format(value),
@@ -31,6 +35,10 @@ export function describeChange(before, after) {
   return `${change < 0 ? '−' : '+'}%${String(rounded).replace('.', ',')}`;
 }
 
+function comparableValue(unit, value) {
+  return unit === 'inp' ? Math.max(value, EVENT_TIMING_FLOOR) : value;
+}
+
 export function compareResults(before, after, ids) {
   return metrics
     .filter(({ id }) => !ids || ids.includes(id))
@@ -40,6 +48,6 @@ export function compareResults(before, after, ids) {
       group,
       before: formatMetric(unit, before[id]),
       after: formatMetric(unit, after[id]),
-      change: describeChange(before[id], after[id]),
+      change: describeChange(comparableValue(unit, before[id]), comparableValue(unit, after[id])),
     }));
 }

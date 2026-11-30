@@ -18,6 +18,11 @@ describe('benchmark report', () => {
     expect(describeChange(10, 0)).toBe('−%100');
   });
 
+  it('reports interactions below the event timing floor conservatively', () => {
+    const [row] = compareResults({ computeInp: 160 }, { computeInp: 0 }, ['computeInp']);
+    expect(row).toMatchObject({ before: '160 ms', after: '< 16 ms', change: '−%90' });
+  });
+
   it('keeps every metric unless narrowed', () => {
     const values = Object.fromEntries(metrics.map(({ id }) => [id, 1]));
     expect(compareResults(values, values)).toHaveLength(metrics.length);
