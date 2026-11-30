@@ -1,0 +1,2 @@
+pnpm check-clean
+pnpm lint-staged

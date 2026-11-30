@@ -1,0 +1,71 @@
+{
+  "name": "perf-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Zeynep Baş",
+  "packageManager": "pnpm@10.18.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "assets": "tsx scripts/generate-assets.mjs",
+    "dev": "pnpm assets && pnpm --parallel --filter \"./apps/*\" dev",
+    "dev:naive": "pnpm assets && pnpm --filter @perf-lab/naive dev",
+    "dev:optimized": "pnpm assets && pnpm --filter @perf-lab/optimized dev",
+    "build": "pnpm assets && pnpm --filter \"./apps/*\" build && node scripts/assemble-site.mjs",
+    "serve": "node benchmarks/serve.mjs",
+    "check-clean": "node scripts/check-clean.mjs",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "size": "size-limit",
+    "bench": "pnpm --filter @perf-lab/benchmarks bench",
+    "bench:table": "node scripts/generate-readme-table.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "storybook": "pnpm --filter @perf-lab/ui storybook",
+    "storybook:build": "pnpm --filter @perf-lab/ui storybook:build"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md,yml,yaml,html}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^20.5.3",
+    "@commitlint/config-conventional": "^20.5.3",
+    "@perf-lab/config": "workspace:*",
+    "@playwright/test": "1.65.1",
+    "@size-limit/file": "^11.2.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.39.5",
+    "geist": "^1.9.2",
+    "husky": "^9.1.7",
+    "jetbrains-mono": "^1.0.6",
+    "jsdom": "^26.1.0",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.10.1",
+    "sharp": "^0.35.6",
+    "size-limit": "^11.2.0",
+    "subset-font": "^2.9.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  }
+}
