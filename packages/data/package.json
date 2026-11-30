@@ -1,0 +1,18 @@
+{
+  "name": "@perf-lab/data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./generators": "./src/generators/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@perf-lab/config": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}
