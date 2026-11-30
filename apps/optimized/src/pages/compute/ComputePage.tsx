@@ -1,39 +1,54 @@
-import { loadOrders } from '@/entities/order/api';
-import { loadProducts } from '@/entities/product/api';
+import { analytics } from '@/entities/order/analytics/analyticsClient';
+import type { GroupingOutcome } from '@/entities/order/analytics/analyticsApi';
 import { GroupingControls } from '@/features/order-grouping/GroupingControls';
 import { GroupingResult } from '@/features/order-grouping/GroupingResult';
 import { LoadError } from '@/shared/lib/LoadError';
 import { useRemoteData } from '@/shared/lib/useRemoteData';
-import {
-  formatInteger,
-  groupOrders,
-  type GroupDimension,
-  type GroupingReport,
-  type ResampleCount,
-} from '@perf-lab/data';
+import { formatInteger, type GroupDimension, type ResampleCount } from '@perf-lab/data';
 import { Badge, PageHeader, SkeletonGrid, StateMessage } from '@perf-lab/ui';
 import { useState } from 'react';
 
-async function loadDataset() {
-  const orders = await loadOrders();
-  const products = await loadProducts();
-  return { orders, products };
+type GroupingRun =
+  { status: 'idle' | 'running' | 'failed' } | { status: 'done'; outcome: GroupingOutcome };
+
+function GroupingSkeleton({ label }: { label: string }) {
+  return (
+    <SkeletonGrid
+      count={2}
+      label={label}
+      className="grid gap-4 xl:grid-cols-2"
+      itemClassName="h-72"
+    />
+  );
+}
+
+function GroupingOutcomeView({ run, onRetry }: { run: GroupingRun; onRetry: () => void }) {
+  if (run.status === 'running') return <GroupingSkeleton label="Hesaplanıyor" />;
+  if (run.status === 'failed') return <LoadError onRetry={onRetry} />;
+  if (run.status === 'done') return <GroupingResult report={run.outcome.report} />;
+  return (
+    <StateMessage
+      icon="compute"
+      title="Henüz sonuç yok"
+      description="Boyutu ve tekrar sayısını seçip hesaplamayı başlat."
+    />
+  );
 }
 
 export default function ComputePage() {
-  const dataset = useRemoteData(loadDataset);
+  const dataset = useRemoteData(analytics.prepare);
   const [dimension, setDimension] = useState<GroupDimension>('category');
   const [resamples, setResamples] = useState<ResampleCount>('200');
-  const [outcome, setOutcome] = useState<{ report: GroupingReport; duration: number } | null>(null);
+  const [run, setRun] = useState<GroupingRun>({ status: 'idle' });
 
-  const run = () => {
-    if (!dataset.data) return;
-    const startedAt = performance.now();
-    const report = groupOrders(dataset.data.orders, dataset.data.products, {
-      dimension,
-      resamples: Number(resamples),
-    });
-    setOutcome({ report, duration: performance.now() - startedAt });
+  const start = async () => {
+    setRun({ status: 'running' });
+    try {
+      const outcome = await analytics.group({ dimension, resamples: Number(resamples) });
+      setRun({ status: 'done', outcome });
+    } catch {
+      setRun({ status: 'failed' });
+    }
   };
 
   if (dataset.status === 'error') return <LoadError onRetry={dataset.retry} />;
@@ -44,34 +59,23 @@ export default function ComputePage() {
         title="Hesaplama"
         summary="Siparişleri grupla, ortalamanın güven aralığını yeniden örnekleyerek hesapla"
         actions={
-          outcome ? (
-            <Badge tone="variant">{formatInteger(outcome.duration)} ms, ana iş parçacığı</Badge>
+          run.status === 'done' ? (
+            <Badge tone="variant">{formatInteger(run.outcome.duration)} ms, worker</Badge>
           ) : null
         }
       />
       <GroupingControls
         dimension={dimension}
         resamples={resamples}
-        isRunning={false}
+        isRunning={run.status === 'running'}
         onDimensionChange={setDimension}
         onResamplesChange={setResamples}
-        onRun={run}
+        onRun={start}
       />
       {dataset.status === 'loading' ? (
-        <SkeletonGrid
-          count={2}
-          label="Veri kümesi yükleniyor"
-          className="grid gap-4 xl:grid-cols-2"
-          itemClassName="h-72"
-        />
-      ) : outcome ? (
-        <GroupingResult report={outcome.report} />
+        <GroupingSkeleton label="Veri kümesi yükleniyor" />
       ) : (
-        <StateMessage
-          icon="compute"
-          title="Henüz sonuç yok"
-          description="Boyutu ve tekrar sayısını seçip hesaplamayı başlat."
-        />
+        <GroupingOutcomeView run={run} onRetry={start} />
       )}
     </>
   );
