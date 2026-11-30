@@ -3,6 +3,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import subsetFont from 'subset-font';
 import { generateOrders, generateProducts } from '../packages/data/src/generators/index.ts';
 import { artworkNames, artworkSize, drawProduct } from './product-artwork.mjs';
 
@@ -33,9 +34,19 @@ const FULL_FONTS = [
   })),
 ];
 
+const SUBSET_FONTS = [
+  { source: join(geistFonts, 'Geist-Variable.woff2'), target: 'geist.woff2' },
+  { source: join(monoFonts, 'JetBrainsMono-Regular.woff2'), target: 'jetbrains-mono-400.woff2' },
+  { source: join(monoFonts, 'JetBrainsMono-SemiBold.woff2'), target: 'jetbrains-mono-600.woff2' },
+];
+
+const ASCII = Array.from({ length: 95 }, (_, index) => String.fromCharCode(32 + index)).join('');
+const TURKISH = 'çÇğĞıİöÖşŞüÜâÂîÎûÛ';
+const SYMBOLS = '₺…–—−×±µ°½²³·•→←≤≥‘’“”«»€©\u00a0\u202f';
+
 const APP_ASSETS = {
   naive: ['data', 'images/full', 'fonts/full'],
-  optimized: ['data', 'images/responsive', 'fonts/full'],
+  optimized: ['data', 'images/responsive', 'fonts/subset'],
 };
 
 function fingerprint() {
@@ -93,10 +104,16 @@ async function writeImages() {
   }
 }
 
-function writeFonts() {
+async function writeFonts() {
   FULL_FONTS.forEach(({ source, target }) =>
     writeAsset(`fonts/full/${target}`, readFileSync(source)),
   );
+  for (const { source, target } of SUBSET_FONTS) {
+    const subset = await subsetFont(readFileSync(source), `${ASCII}${TURKISH}${SYMBOLS}`, {
+      targetFormat: 'woff2',
+    });
+    writeAsset(`fonts/subset/${target}`, subset);
+  }
 }
 
 async function refreshCache() {
@@ -106,7 +123,7 @@ async function refreshCache() {
   rmSync(cache, { recursive: true, force: true });
   writeData();
   await writeImages();
-  writeFonts();
+  await writeFonts();
   writeAsset('stamp', current);
 }
 
