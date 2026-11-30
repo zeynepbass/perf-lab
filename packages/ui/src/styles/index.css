@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '@perf-lab/config/tailwind/preset.css';
+@import './tokens.css';
+@import './base.css';
+@source '../';
