@@ -52,7 +52,7 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
     "@types/node": "^22.20.7",
-    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^9.39.5",
     "geist": "^1.9.2",
     "husky": "^9.1.7",
@@ -66,6 +66,6 @@
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vite": "^7.3.8",
-    "vitest": "^5.1.2"
+    "vitest": "^4.1.12"
   }
 }
