@@ -7,7 +7,7 @@ import {
   type Order,
   type OrderStatus,
 } from '@perf-lab/data';
-import { Badge, RenderProbe } from '@perf-lab/ui';
+import { Badge, RenderProbe, Skeleton } from '@perf-lab/ui';
 import { memo } from 'react';
 
 export const orderGridStyles =
@@ -37,6 +37,14 @@ export function OrderHeader() {
       <span role="columnheader" className="text-right">
         tarih
       </span>
+    </div>
+  );
+}
+
+export function OrderRowSkeleton() {
+  return (
+    <div aria-hidden="true" className={`${orderGridStyles} h-[3.0625rem] border-b border-line`}>
+      <Skeleton className="col-span-full h-3" />
     </div>
   );
 }
