@@ -11,7 +11,7 @@ export type OrderSummary = {
   series: { label: string; value: number }[];
 };
 
-const bucketDays: Record<OrderPeriod, number> = { '30': 1, '90': 3, '365': 7 };
+const bucketDays: Record<OrderPeriod, number> = { '30': 1, '90': 3, '365': 5 };
 
 export function summarizeOrders(
   orders: readonly Order[],

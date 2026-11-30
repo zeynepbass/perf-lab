@@ -1,4 +1,4 @@
-import { useId, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 
 export type LinePoint = { label: string; value: number };
 
@@ -8,10 +8,10 @@ type LineChartProps = {
   description: string;
 };
 
-const WIDTH = 720;
+const DEFAULT_WIDTH = 720;
+const LABEL_WIDTH = 96;
 const HEIGHT = 240;
 const PADDING = { top: 16, right: 16, bottom: 28, left: 64 };
-const PLOT_WIDTH = WIDTH - PADDING.left - PADDING.right;
 const PLOT_HEIGHT = HEIGHT - PADDING.top - PADDING.bottom;
 const TICK_RATIOS = [0, 0.25, 0.5, 0.75, 1];
 
@@ -22,23 +22,42 @@ function niceCeiling(value: number) {
   return step * magnitude;
 }
 
+function useMeasuredWidth() {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(DEFAULT_WIDTH);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) setWidth(Math.max(280, Math.round(entry.contentRect.width)));
+    });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
+
+  return { frameRef, width };
+}
+
 export function LineChart({ points, formatValue, description }: LineChartProps) {
   const titleId = useId();
+  const { frameRef, width } = useMeasuredWidth();
+  const plotWidth = width - PADDING.left - PADDING.right;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const ceiling = niceCeiling(Math.max(0, ...points.map(({ value }) => value)));
   const lastIndex = Math.max(points.length - 1, 1);
-  const xAt = (index: number) => PADDING.left + (index / lastIndex) * PLOT_WIDTH;
+  const xAt = (index: number) => PADDING.left + (index / lastIndex) * plotWidth;
   const yAt = (value: number) => PADDING.top + (1 - value / ceiling) * PLOT_HEIGHT;
   const path = points
     .map(({ value }, index) => `${index === 0 ? 'M' : 'L'}${xAt(index)} ${yAt(value)}`)
     .join('');
   const active = activeIndex === null ? undefined : points[activeIndex];
-  const labelStride = Math.max(1, Math.ceil(points.length / 6));
+  const labelStride = Math.max(1, Math.ceil((points.length * LABEL_WIDTH) / plotWidth));
 
   const trackPointer = (event: PointerEvent<SVGSVGElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
-    const ratio = ((event.clientX - bounds.left) / bounds.width) * WIDTH - PADDING.left;
-    const index = Math.round((ratio / PLOT_WIDTH) * lastIndex);
+    const ratio = ((event.clientX - bounds.left) / bounds.width) * width - PADDING.left;
+    const index = Math.round((ratio / plotWidth) * lastIndex);
     setActiveIndex(Math.min(points.length - 1, Math.max(0, index)));
   };
 
@@ -53,6 +72,7 @@ export function LineChart({ points, formatValue, description }: LineChartProps) 
 
   return (
     <div
+      ref={frameRef}
       className="relative"
       role="slider"
       tabIndex={0}
@@ -67,7 +87,7 @@ export function LineChart({ points, formatValue, description }: LineChartProps) 
       onBlur={() => setActiveIndex(null)}
     >
       <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        viewBox={`0 0 ${width} ${HEIGHT}`}
         className="h-auto w-full"
         aria-labelledby={titleId}
         role="img"
@@ -79,7 +99,7 @@ export function LineChart({ points, formatValue, description }: LineChartProps) 
           <g key={ratio}>
             <line
               x1={PADDING.left}
-              x2={WIDTH - PADDING.right}
+              x2={width - PADDING.right}
               y1={yAt(ceiling * ratio)}
               y2={yAt(ceiling * ratio)}
               stroke="var(--line)"
