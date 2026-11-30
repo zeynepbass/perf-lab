@@ -1,0 +1,44 @@
+{
+  "measuredAt": "2026-11-30T22:38:32.244Z",
+  "environment": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "cpuSlowdown": 4,
+    "latency": 40,
+    "downloadMbps": 10,
+    "runs": 3,
+    "browser": "Chromium 159.0.8154.6",
+    "processor": "Apple M1"
+  },
+  "results": {
+    "optimized": {
+      "ttfb": 42.1,
+      "catalogFcp": 644,
+      "catalogLcp": 2916,
+      "catalogCls": 0.276,
+      "catalogTbt": 264,
+      "catalogLongTasks": 3,
+      "catalogTransfer": 5572.805,
+      "initialJs": 210.813,
+      "fontTransfer": 316.103,
+      "catalogDom": 2996,
+      "searchInp": 200,
+      "searchLongTasks": 18,
+      "searchRenders": 2000,
+      "favoriteInp": 104,
+      "favoriteRenders": 200,
+      "scrolledDom": 25396,
+      "detailLcp": 1512,
+      "detailCls": 0.07,
+      "detailImages": 399.076,
+      "computeInp": 1024,
+      "computeLongTasks": 1,
+      "computeTbt": 966,
+      "dashboardNavigation": 1300,
+      "catalogReturn": 243.2,
+      "totalJs": 210.594
+    }
+  }
+}
