@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>perf-lab / yönlendiriliyor</title>
+    <script>
+      const [, app, rest] = location.pathname.match(/^\/perf-lab\/(naive|optimized)(\/.*)$/) || [];
+      const target = app
+        ? '/perf-lab/' + app + '/?redirect=' + encodeURIComponent(rest + location.search)
+        : '/perf-lab/';
+      location.replace(target);
+    </script>
+  </head>
+  <body></body>
+</html>
