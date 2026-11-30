@@ -29,6 +29,7 @@ import {
   StateMessage,
 } from '@perf-lab/ui';
 import _ from 'lodash';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 
 const PAGE_SIZE = 300;
@@ -47,11 +48,12 @@ export function DashboardPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { visibleOrders, setVisibleOrders } = useAppState();
   const orders = useRemoteData(loadOrders);
-  const filters = readOrderFilters(searchParams);
+  const [filters, setFilters] = useState(() => readOrderFilters(searchParams));
   const sentinelRef = useSentinel(() => setVisibleOrders(visibleOrders + PAGE_SIZE));
 
   const changeFilters = (patch: Partial<OrderFilters>) => {
     setVisibleOrders(PAGE_SIZE);
+    setFilters({ ...filters, ...patch });
     setSearchParams(writeOrderFilters({ ...filters, ...patch }), { replace: true });
   };
 
