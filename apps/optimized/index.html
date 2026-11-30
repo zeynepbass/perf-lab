@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr" data-variant="optimized" data-theme="dark" data-density="comfortable">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0e1013" />
+    <meta
+      name="description"
+      content="Laboratuvar ekipmanı kataloğunun sekiz teknikle iyileştirilmiş sürümü"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>perf-lab / optimized</title>
+    <script>
+      try {
+        const settings = JSON.parse(localStorage.getItem('perf-lab:settings')) || {};
+        if (settings.theme === 'light') document.documentElement.dataset.theme = 'light';
+        if (settings.density === 'compact') document.documentElement.dataset.density = 'compact';
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
+</html>
