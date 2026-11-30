@@ -4,14 +4,24 @@ import { RenderProbe } from '@perf-lab/ui';
 import { memo } from 'react';
 import { Link } from 'react-router';
 import { FavoriteButton } from './FavoriteButton';
-import { ProductImage } from './ProductImage';
+import { cardImageSizes, ProductImage } from './ProductImage';
 
-export const ProductCard = memo(function ProductCard({ product }: { product: Product }) {
+type ProductCardProps = { product: Product; priority?: boolean };
+
+export const ProductCard = memo(function ProductCard({
+  product,
+  priority = false,
+}: ProductCardProps) {
   return (
     <RenderProbe id="product-card">
       <article className="group relative flex h-full flex-col border border-line bg-surface transition-colors hover:border-line-strong">
         <Link to={routes.product(product.id)} className="flex flex-1 flex-col">
-          <ProductImage category={product.category} alt="" />
+          <ProductImage
+            category={product.category}
+            alt=""
+            sizes={cardImageSizes}
+            priority={priority}
+          />
           <span className="flex flex-1 flex-col gap-1 p-3">
             <span className="caption">{categoryLabels[product.category]}</span>
             <span className="line-clamp-2 min-h-[2.75em] text-sm leading-snug font-medium">

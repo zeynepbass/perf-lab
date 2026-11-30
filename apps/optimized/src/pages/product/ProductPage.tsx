@@ -1,7 +1,7 @@
 import { loadProducts } from '@/entities/product/api';
 import { FavoriteToggle } from '@/features/favorite-toggle/FavoriteToggle';
 import { ProductCard } from '@/entities/product/ProductCard';
-import { ProductImage } from '@/entities/product/ProductImage';
+import { heroImageSizes, ProductImage } from '@/entities/product/ProductImage';
 import { NotFoundPage } from '@/pages/not-found/NotFoundPage';
 import { routes } from '@/shared/config/routes';
 import { LoadError } from '@/shared/lib/LoadError';
@@ -66,17 +66,30 @@ export default function ProductPage() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="grid content-start gap-2">
           <div className="border border-line">
-            <ProductImage category={product.category} alt={product.name} />
+            <ProductImage
+              category={product.category}
+              alt={product.name}
+              sizes={heroImageSizes}
+              priority
+            />
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div className="overflow-hidden border border-line">
               <div className="origin-top-left scale-200">
-                <ProductImage category={product.category} alt="Sol üst ayrıntı" />
+                <ProductImage
+                  category={product.category}
+                  alt="Sol üst ayrıntı"
+                  sizes={heroImageSizes}
+                />
               </div>
             </div>
             <div className="overflow-hidden border border-line">
               <div className="origin-bottom-right scale-200">
-                <ProductImage category={product.category} alt="Sağ alt ayrıntı" />
+                <ProductImage
+                  category={product.category}
+                  alt="Sağ alt ayrıntı"
+                  sizes={heroImageSizes}
+                />
               </div>
             </div>
           </div>

@@ -44,7 +44,7 @@ export const VirtualProductGrid = memo(function VirtualProductGrid({
         >
           {products.slice(index * columns, (index + 1) * columns).map((product) => (
             <div key={product.id} role="listitem">
-              <ProductCard product={product} />
+              <ProductCard product={product} priority={index === 0} />
             </div>
           ))}
         </div>
