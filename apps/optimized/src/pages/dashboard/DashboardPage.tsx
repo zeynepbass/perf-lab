@@ -1,10 +1,8 @@
 import { loadOrders } from '@/entities/order/api';
-import { OrderHeader, OrderRow } from '@/entities/order/OrderRow';
 import { OrderFilterFields } from '@/features/order-filters/OrderFilterFields';
-import { useAppState } from '@/shared/lib/appState';
+import { VirtualOrderTable } from '@/features/order-table/VirtualOrderTable';
 import { LoadError } from '@/shared/lib/LoadError';
 import { useRemoteData } from '@/shared/lib/useRemoteData';
-import { useSentinel } from '@/shared/lib/useSentinel';
 import {
   channelLabels,
   filterOrders,
@@ -32,8 +30,6 @@ import _ from 'lodash';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 
-const PAGE_SIZE = 300;
-
 function totalsBy(orders: readonly Order[], key: 'region' | 'channel') {
   const labels: Record<string, string> = key === 'region' ? regionLabels : channelLabels;
   return _.chain(orders)
@@ -46,13 +42,10 @@ function totalsBy(orders: readonly Order[], key: 'region' | 'channel') {
 
 export function DashboardPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { visibleOrders, setVisibleOrders } = useAppState();
   const orders = useRemoteData(loadOrders);
   const [filters, setFilters] = useState(() => readOrderFilters(searchParams));
-  const sentinelRef = useSentinel(() => setVisibleOrders(visibleOrders + PAGE_SIZE));
 
   const changeFilters = (patch: Partial<OrderFilters>) => {
-    setVisibleOrders(PAGE_SIZE);
     setFilters({ ...filters, ...patch });
     setSearchParams(writeOrderFilters({ ...filters, ...patch }), { replace: true });
   };
@@ -77,7 +70,6 @@ export function DashboardPage() {
 
   const matches = filterOrders(orders.data, filters, REFERENCE_DATE);
   const summary = summarizeOrders(matches, filters.period, REFERENCE_DATE);
-  const visible = matches.slice(0, visibleOrders);
 
   return (
     <>
@@ -131,20 +123,7 @@ export function DashboardPage() {
             description="Dönemi genişletmeyi ya da aramayı temizlemeyi dene."
           />
         ) : (
-          <div
-            role="region"
-            aria-label="Sipariş listesi"
-            tabIndex={0}
-            className="h-[30rem] overflow-auto"
-          >
-            <div role="table" aria-label="Siparişler" aria-rowcount={matches.length + 1}>
-              <OrderHeader />
-              {visible.map((order) => (
-                <OrderRow key={order.id} order={order} />
-              ))}
-            </div>
-            {visible.length < matches.length ? <div ref={sentinelRef} className="h-10" /> : null}
-          </div>
+          <VirtualOrderTable orders={matches} />
         )}
       </Panel>
     </>
