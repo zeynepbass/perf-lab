@@ -3,6 +3,8 @@ import { useLocation, useSearchParams } from 'react-router';
 
 const ownNavigation = { source: 'url-filters' };
 
+const PUBLISH_DELAY = 250;
+
 type FilterCodec<Filters> = {
   read: (params: URLSearchParams) => Filters;
   write: (filters: Filters) => URLSearchParams;
@@ -30,8 +32,11 @@ export function useUrlFilters<Filters extends object>({ read, write }: FilterCod
   useEffect(() => {
     const next = write(filters);
     if (next.toString() === published.current) return;
-    published.current = next.toString();
-    publish.current(next, { replace: true, state: ownNavigation });
+    const timer = window.setTimeout(() => {
+      published.current = next.toString();
+      publish.current(next, { replace: true, state: ownNavigation });
+    }, PUBLISH_DELAY);
+    return () => window.clearTimeout(timer);
   }, [filters, write]);
 
   const changeFilters = useCallback((patch: Partial<Filters>) => {

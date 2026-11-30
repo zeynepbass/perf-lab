@@ -25,7 +25,7 @@ import {
   SkeletonGrid,
   StateMessage,
 } from '@perf-lab/ui';
-import { useMemo } from 'react';
+import { useDeferredValue, useMemo } from 'react';
 
 const filterCodec = { read: readOrderFilters, write: writeOrderFilters };
 const noOrders: readonly Order[] = [];
@@ -35,13 +35,14 @@ export default function DashboardPage() {
   const { filters, changeFilters } = useUrlFilters(filterCodec);
 
   const allOrders = orders.data ?? noOrders;
+  const deferredFilters = useDeferredValue(filters);
   const matches = useMemo(
-    () => filterOrders(allOrders, filters, REFERENCE_DATE),
-    [allOrders, filters],
+    () => filterOrders(allOrders, deferredFilters, REFERENCE_DATE),
+    [allOrders, deferredFilters],
   );
   const summary = useMemo(
-    () => summarizeOrders(matches, filters.period, REFERENCE_DATE),
-    [matches, filters.period],
+    () => summarizeOrders(matches, deferredFilters.period, REFERENCE_DATE),
+    [matches, deferredFilters.period],
   );
   const regionTotals = useMemo(() => totalsBy(matches, 'region'), [matches]);
   const channelTotals = useMemo(() => totalsBy(matches, 'channel'), [matches]);

@@ -7,16 +7,17 @@ import { useRemoteData } from '@/shared/lib/useRemoteData';
 import { useUrlFilters } from '@/shared/lib/useUrlFilters';
 import {
   countByCategory,
+  createProductIndex,
   defaultCatalogFilters,
-  filterProducts,
   formatInteger,
   readCatalogFilters,
+  searchProductIndex,
   sortProducts,
   writeCatalogFilters,
   type Product,
 } from '@perf-lab/data';
 import { Button, PageHeader, SkeletonGrid, StateMessage } from '@perf-lab/ui';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useDeferredValue, useMemo } from 'react';
 
 const filterCodec = { read: readCatalogFilters, write: writeCatalogFilters };
 const noProducts: readonly Product[] = [];
@@ -28,9 +29,12 @@ export default function CatalogPage() {
 
   const allProducts = products.data ?? noProducts;
   const counts = useMemo(() => countByCategory(allProducts), [allProducts]);
+  const index = useMemo(() => createProductIndex(allProducts), [allProducts]);
+  const deferredFilters = useDeferredValue(filters);
+  const isStale = deferredFilters !== filters;
   const matches = useMemo(
-    () => sortProducts(filterProducts(allProducts, filters), filters.sort),
-    [allProducts, filters],
+    () => sortProducts(searchProductIndex(index, deferredFilters), deferredFilters.sort),
+    [index, deferredFilters],
   );
   const { categories, brands, minPrice, maxPrice, inStock } = filters;
   const selection = useMemo(
@@ -69,7 +73,11 @@ export default function CatalogPage() {
         <aside aria-label="Katalog filtreleri" className="hidden xl:block">
           {filterFields}
         </aside>
-        <section aria-label="Ürünler">
+        <section
+          aria-label="Ürünler"
+          aria-busy={isStale}
+          className="transition-opacity aria-busy:opacity-60"
+        >
           {products.status === 'loading' ? (
             <SkeletonGrid
               count={12}
