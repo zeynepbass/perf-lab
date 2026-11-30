@@ -26,6 +26,7 @@ import {
   StateMessage,
   type SelectOption,
 } from '@perf-lab/ui';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 
 const PAGE_SIZE = 200;
@@ -35,7 +36,7 @@ export function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { favorites, toggleFavorite, visibleProducts, setVisibleProducts } = useAppState();
   const products = useRemoteData(loadProducts);
-  const filters = readCatalogFilters(searchParams);
+  const [filters, setFilters] = useState(() => readCatalogFilters(searchParams));
   const sentinelRef = useSentinel(() => setVisibleProducts(visibleProducts + PAGE_SIZE));
 
   const sortOptions: SelectOption<CatalogSort>[] = [
@@ -48,6 +49,7 @@ export function CatalogPage() {
 
   const changeFilters = (patch: Partial<CatalogFilters>) => {
     setVisibleProducts(PAGE_SIZE);
+    setFilters({ ...filters, ...patch });
     setSearchParams(writeCatalogFilters({ ...filters, ...patch }), { replace: true });
   };
   const resetFilters = () => changeFilters(defaultCatalogFilters);
