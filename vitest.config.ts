@@ -16,6 +16,14 @@ export default defineConfig({
       { test: { name: 'scripts', include: ['scripts/**/*.test.mjs'], environment: 'node' } },
       {
         test: {
+          name: 'data',
+          include: ['packages/data/src/**/*.test.ts'],
+          environment: 'node',
+          globals: true,
+        },
+      },
+      {
+        test: {
           name: 'ui',
           include: ['packages/ui/src/**/*.test.{ts,tsx}'],
           environment: 'jsdom',
