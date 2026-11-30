@@ -1,0 +1,26 @@
+[
+  {
+    "name": "naive / toplam JS",
+    "path": "apps/naive/dist/assets/*.js",
+    "limit": "225 kB",
+    "gzip": true
+  },
+  {
+    "name": "optimized / toplam JS",
+    "path": "apps/optimized/dist/assets/*.js",
+    "limit": "225 kB",
+    "gzip": true
+  },
+  {
+    "name": "naive / CSS",
+    "path": "apps/naive/dist/assets/*.css",
+    "limit": "12 kB",
+    "gzip": true
+  },
+  {
+    "name": "optimized / CSS",
+    "path": "apps/optimized/dist/assets/*.css",
+    "limit": "12 kB",
+    "gzip": true
+  }
+]
