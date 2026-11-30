@@ -29,3 +29,15 @@ export {
   type MetricsSnapshot,
   type MetricsStore,
 } from './metrics/store';
+export { restoreDeepLink } from './lib/restoreDeepLink';
+export {
+  applySettings,
+  defaultSettings,
+  densities,
+  readSettings,
+  storeSettings,
+  themes,
+  type Density,
+  type Settings,
+  type Theme,
+} from './settings/settings';

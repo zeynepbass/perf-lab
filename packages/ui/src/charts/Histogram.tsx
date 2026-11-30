@@ -11,13 +11,13 @@ export function Histogram({ bins, formatEdge, label }: HistogramProps) {
   const first = bins[0];
   const last = bins.at(-1);
   return (
-    <figure aria-label={label}>
-      <div className="flex h-44 items-end gap-0.5 border-b border-line-strong">
+    <figure aria-label={label} className="flex h-full flex-col">
+      <div className="flex min-h-44 flex-1 items-end gap-0.5 border-b border-line-strong">
         {bins.map(({ from, to, count }) => (
           <div
             key={from}
             title={`${formatEdge(from)} – ${formatEdge(to)}: ${count}`}
-            className="flex h-full flex-1 items-end transition-colors hover:bg-raised"
+            className="flex flex-1 items-end self-stretch transition-colors hover:bg-raised"
           >
             <div
               className="w-full rounded-t-sm bg-(--variant-mark)"

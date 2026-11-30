@@ -11,8 +11,8 @@ const paths = {
   back: 'M12 5l-5 5l5 5',
   alert: 'M10 3l8 14H2zM10 8v4M10 14v1',
   empty: 'M3 12l3-8h8l3 8v5H3zM3 12h4l1 2h4l1-2h4',
+  star: 'M10 3l2.1 4.6l4.9.5l-3.7 3.3l1.1 4.9L10 13.8l-4.4 2.5l1.1-4.9L3 8.1l4.9-.5z',
   play: 'M6 4l10 6l-10 6z',
-  sun: 'M10 7a3 3 0 1 0 0 6a3 3 0 0 0 0-6M10 2v2M10 16v2M2 10h2M16 10h2',
 } as const;
 
 export type IconName = keyof typeof paths;
