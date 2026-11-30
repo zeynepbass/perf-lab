@@ -3,12 +3,13 @@ import { routePatterns } from '@/shared/config/routes';
 import { lazy } from 'react';
 import type { RouteObject } from 'react-router';
 import { AppLayout } from './AppLayout';
+import { pageModules } from './pageModules';
 
-const CatalogPage = lazy(() => import('@/pages/catalog/CatalogPage'));
-const ProductPage = lazy(() => import('@/pages/product/ProductPage'));
-const DashboardPage = lazy(() => import('@/pages/dashboard/DashboardPage'));
-const ComputePage = lazy(() => import('@/pages/compute/ComputePage'));
-const SettingsPage = lazy(() => import('@/pages/settings/SettingsPage'));
+const CatalogPage = lazy(pageModules.catalog);
+const ProductPage = lazy(pageModules.product);
+const DashboardPage = lazy(pageModules.dashboard);
+const ComputePage = lazy(pageModules.compute);
+const SettingsPage = lazy(pageModules.settings);
 
 export const routeTree: RouteObject[] = [
   {
