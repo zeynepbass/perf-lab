@@ -7,10 +7,7 @@
   },
   {
     "name": "optimized / uygulama JS",
-    "path": [
-      "apps/optimized/dist/assets/*.js",
-      "!apps/optimized/dist/assets/*.worker-*.js"
-    ],
+    "path": ["apps/optimized/dist/assets/*.js", "!apps/optimized/dist/assets/*.worker-*.js"],
     "limit": "225 kB",
     "gzip": true
   },
