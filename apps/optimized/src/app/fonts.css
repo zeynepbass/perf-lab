@@ -1,0 +1,48 @@
+@font-face {
+  font-family: 'Geist';
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/full/geist-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Geist';
+  font-weight: 500;
+  font-display: block;
+  src: url('/fonts/full/geist-medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Geist';
+  font-weight: 600;
+  font-display: block;
+  src: url('/fonts/full/geist-semibold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Geist';
+  font-weight: 700;
+  font-display: block;
+  src: url('/fonts/full/geist-bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/full/jetbrains-mono-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 600;
+  font-display: block;
+  src: url('/fonts/full/jetbrains-mono-semibold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 700;
+  font-display: block;
+  src: url('/fonts/full/jetbrains-mono-bold.woff2') format('woff2');
+}

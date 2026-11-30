@@ -36,6 +36,7 @@ export default defineConfig({
     },
     projects: [
       appProject('naive'),
+      appProject('optimized'),
       { test: { name: 'scripts', include: ['scripts/**/*.test.mjs'], environment: 'node' } },
       {
         test: {
