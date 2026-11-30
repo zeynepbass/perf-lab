@@ -2,11 +2,16 @@ import { ProductCard } from '@/entities/product/ProductCard';
 import { useElementWidth } from '@/shared/lib/useElementWidth';
 import type { Product } from '@perf-lab/data';
 import { useWindowVirtualizer } from '@tanstack/react-virtual';
+import { memo } from 'react';
 import { columnsFor, estimateRowHeight, GRID_GAP } from './gridGeometry';
 
 const OVERSCAN_ROWS = 2;
 
-export function VirtualProductGrid({ products }: { products: readonly Product[] }) {
+type VirtualProductGridProps = { products: readonly Product[] };
+
+export const VirtualProductGrid = memo(function VirtualProductGrid({
+  products,
+}: VirtualProductGridProps) {
   const { elementRef, width } = useElementWidth<HTMLDivElement>();
   const columns = columnsFor(width);
   const rows = useWindowVirtualizer({
@@ -46,4 +51,4 @@ export function VirtualProductGrid({ products }: { products: readonly Product[] 
       ))}
     </div>
   );
-}
+});

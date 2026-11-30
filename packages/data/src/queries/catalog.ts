@@ -53,19 +53,39 @@ export function writeCatalogFilters(filters: CatalogFilters): URLSearchParams {
   return new URLSearchParams(Object.entries(entries).filter(([, value]) => value !== ''));
 }
 
-export function filterProducts(products: readonly Product[], filters: CatalogFilters): Product[] {
+type FilterCandidate = { product: Product; searchText: () => string };
+
+function createMatcher(filters: CatalogFilters) {
   const query = normalizeText(filters.query.trim());
   const categories = new Set(filters.categories);
   const selectedBrands = new Set(filters.brands);
-  return products.filter(
-    (product) =>
-      (categories.size === 0 || categories.has(product.category)) &&
-      (selectedBrands.size === 0 || selectedBrands.has(product.brand)) &&
-      product.price >= filters.minPrice &&
-      (product.price <= filters.maxPrice || filters.maxPrice === PRICE_LIMIT) &&
-      (!filters.inStock || product.stock > 0) &&
-      (query === '' || normalizeText(product.name).includes(query)),
+  return ({ product, searchText }: FilterCandidate) =>
+    (categories.size === 0 || categories.has(product.category)) &&
+    (selectedBrands.size === 0 || selectedBrands.has(product.brand)) &&
+    product.price >= filters.minPrice &&
+    (product.price <= filters.maxPrice || filters.maxPrice === PRICE_LIMIT) &&
+    (!filters.inStock || product.stock > 0) &&
+    (query === '' || searchText().includes(query));
+}
+
+export function filterProducts(products: readonly Product[], filters: CatalogFilters): Product[] {
+  const matches = createMatcher(filters);
+  return products.filter((product) =>
+    matches({ product, searchText: () => normalizeText(product.name) }),
   );
+}
+
+export type ProductIndex = readonly FilterCandidate[];
+
+export function createProductIndex(products: readonly Product[]): ProductIndex {
+  return products.map((product) => {
+    const text = normalizeText(product.name);
+    return { product, searchText: () => text };
+  });
+}
+
+export function searchProductIndex(index: ProductIndex, filters: CatalogFilters): Product[] {
+  return index.filter(createMatcher(filters)).map(({ product }) => product);
 }
 
 const comparators: Record<CatalogSort, (a: Product, b: Product) => number> = {

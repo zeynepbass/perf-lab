@@ -1,12 +1,16 @@
 import { OrderHeader, OrderRow } from '@/entities/order/OrderRow';
 import type { Order } from '@perf-lab/data';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { useRef } from 'react';
+import { memo, useRef } from 'react';
 
 const ESTIMATED_ROW_HEIGHT = 49;
 const OVERSCAN_ROWS = 6;
 
-export function VirtualOrderTable({ orders }: { orders: readonly Order[] }) {
+type VirtualOrderTableProps = { orders: readonly Order[] };
+
+export const VirtualOrderTable = memo(function VirtualOrderTable({
+  orders,
+}: VirtualOrderTableProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const rows = useVirtualizer({
     count: orders.length,
@@ -51,4 +55,4 @@ export function VirtualOrderTable({ orders }: { orders: readonly Order[] }) {
       </div>
     </div>
   );
-}
+});

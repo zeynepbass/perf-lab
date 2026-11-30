@@ -2,10 +2,12 @@ import { generateOrders, generateProducts, REFERENCE_DATE } from '../generators'
 import {
   catalogSorts,
   countByCategory,
+  createProductIndex,
   defaultCatalogFilters,
   filterProducts,
   findRelatedProducts,
   readCatalogFilters,
+  searchProductIndex,
   sortProducts,
   writeCatalogFilters,
   type CatalogFilters,
@@ -53,6 +55,13 @@ describe('catalog filters', () => {
           product.stock > 0,
       ),
     ).toBe(true);
+  });
+
+  it('returns the same matches through the index', () => {
+    const filters = withFilters({ query: 'nova', inStock: true });
+    expect(searchProductIndex(createProductIndex(products), filters)).toEqual(
+      filterProducts(products, filters),
+    );
   });
 
   it('round trips through the url', () => {
