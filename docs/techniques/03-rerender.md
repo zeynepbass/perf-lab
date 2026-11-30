@@ -18,6 +18,7 @@ Her kartın kökünde React `Profiler` bulunur. `onRender` yalnızca kart gerçe
 
 ## Ödünler
 
+- Arama sırasındaki kart render'ı bu adımda azalmaz, biraz artar. Her tuşta farklı ürünler ekrana gelir, bu yüzden `memo` atlayacak kart bulamaz; tuşlar daha hızlı işlendiği için ara sonuçların daha çoğu çizilir. Bu iş bir sonraki adımda ertelenir.
 - `memo` her yere konmadı. Yalnızca çok sayıda örneği olan ya da pahalı alt ağaçlara uygulandı.
 
 ## Ölçüm
@@ -28,7 +29,7 @@ Her kartın kökünde React `Profiler` bulunur. `onRender` yalnızca kart gerçe
 | :------------------------- | -----: | -----: | --------: |
 | Kart render sayısı, arama  |    200 |    234 |      +%17 |
 | Kart render sayısı, favori |     20 |      1 |      −%95 |
-| INP, arama                 | 136 ms | 160 ms |      +%18 |
+| INP, arama                 | 136 ms | 136 ms | değişmedi |
 | INP, favori                |  64 ms |  64 ms | değişmedi |
 
 <sub>2026-11-30, Chromium 159.0.8154.6, Apple M1, 4x CPU yavaşlatma, 10 Mbps / 40 ms ağ, 3 koşunun medyanı.</sub>

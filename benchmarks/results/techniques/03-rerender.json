@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-11-30T22:55:46.817Z",
+  "measuredAt": "2026-11-30T23:00:11.385Z",
   "environment": {
     "viewport": {
       "width": 1440,
@@ -14,31 +14,31 @@
   },
   "results": {
     "optimized": {
-      "ttfb": 41.1,
-      "catalogFcp": 444,
-      "catalogLcp": 2996,
-      "catalogCls": 0.175,
-      "catalogTbt": 193,
+      "ttfb": 41.3,
+      "catalogFcp": 420,
+      "catalogLcp": 2916,
+      "catalogCls": 0.05,
+      "catalogTbt": 154,
       "catalogLongTasks": 3,
-      "catalogTransfer": 4770.129,
-      "initialJs": 190.995,
+      "catalogTransfer": 4770.185,
+      "initialJs": 191.049,
       "fontTransfer": 316.103,
       "catalogDom": 488,
-      "searchInp": 160,
+      "searchInp": 136,
       "searchLongTasks": 9,
       "searchRenders": 234,
       "favoriteInp": 64,
       "favoriteRenders": 1,
       "scrolledDom": 659,
-      "detailLcp": 1404,
+      "detailLcp": 1424,
       "detailCls": 0.07,
       "detailImages": 399.076,
-      "computeInp": 1128,
+      "computeInp": 1168,
       "computeLongTasks": 1,
-      "computeTbt": 1069,
-      "dashboardNavigation": 1640.8,
-      "catalogReturn": 183,
-      "totalJs": 202.732
+      "computeTbt": 1103,
+      "dashboardNavigation": 1601.1,
+      "catalogReturn": 176.8,
+      "totalJs": 202.789
     }
   }
 }
