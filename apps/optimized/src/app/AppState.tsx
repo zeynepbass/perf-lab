@@ -5,8 +5,6 @@ import { useState, type ReactNode } from 'react';
 export function AppState({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(readSettings);
   const [favorites, setFavorites] = useState<string[]>([]);
-  const [visibleProducts, setVisibleProducts] = useState(200);
-  const [visibleOrders, setVisibleOrders] = useState(300);
 
   const changeSettings = (next: Settings) => {
     storeSettings(next);
@@ -26,10 +24,6 @@ export function AppState({ children }: { children: ReactNode }) {
         changeSettings,
         favorites,
         toggleFavorite,
-        visibleProducts,
-        setVisibleProducts,
-        visibleOrders,
-        setVisibleOrders,
       }}
     >
       {children}

@@ -40,11 +40,12 @@ export function OrderHeader() {
   );
 }
 
-export function OrderRow({ order }: { order: Order }) {
+export function OrderRow({ order, rowIndex }: { order: Order; rowIndex: number }) {
   return (
     <RenderProbe id="order-row">
       <div
         role="row"
+        aria-rowindex={rowIndex}
         className={`${orderGridStyles} border-b border-line py-(--cell-y) text-sm hover:bg-raised`}
       >
         <span role="cell" className="readout text-ink-muted">

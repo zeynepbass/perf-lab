@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { extname } from 'node:path';
 import ts from 'typescript';
 
@@ -20,7 +20,9 @@ function listTrackedFiles() {
   const output = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {
     encoding: 'utf8',
   });
-  return output.split('\n').filter((path) => path && !path.startsWith('pnpm-lock'));
+  return output
+    .split('\n')
+    .filter((path) => path && existsSync(path) && !path.startsWith('pnpm-lock'));
 }
 
 function lineOf(text, position) {

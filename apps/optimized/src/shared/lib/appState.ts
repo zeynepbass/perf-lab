@@ -6,10 +6,6 @@ type AppStateValue = {
   changeSettings: (settings: Settings) => void;
   favorites: string[];
   toggleFavorite: (id: string) => void;
-  visibleProducts: number;
-  setVisibleProducts: (count: number) => void;
-  visibleOrders: number;
-  setVisibleOrders: (count: number) => void;
 };
 
 export const AppStateContext = createContext<AppStateValue | null>(null);

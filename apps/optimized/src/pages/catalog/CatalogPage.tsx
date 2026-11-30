@@ -1,10 +1,9 @@
 import { loadProducts } from '@/entities/product/api';
-import { ProductCard } from '@/entities/product/ProductCard';
 import { CatalogFilterFields } from '@/features/catalog-filters/CatalogFilterFields';
+import { VirtualProductGrid } from '@/features/product-grid/VirtualProductGrid';
 import { useAppState } from '@/shared/lib/appState';
 import { LoadError } from '@/shared/lib/LoadError';
 import { useRemoteData } from '@/shared/lib/useRemoteData';
-import { useSentinel } from '@/shared/lib/useSentinel';
 import {
   defaultCatalogFilters,
   filterProducts,
@@ -29,15 +28,13 @@ import {
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 
-const PAGE_SIZE = 200;
 const gridStyles = 'grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5';
 
 export function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { favorites, toggleFavorite, visibleProducts, setVisibleProducts } = useAppState();
+  const { favorites, toggleFavorite } = useAppState();
   const products = useRemoteData(loadProducts);
   const [filters, setFilters] = useState(() => readCatalogFilters(searchParams));
-  const sentinelRef = useSentinel(() => setVisibleProducts(visibleProducts + PAGE_SIZE));
 
   const sortOptions: SelectOption<CatalogSort>[] = [
     { value: 'popular', label: 'En popüler' },
@@ -48,7 +45,6 @@ export function CatalogPage() {
   ];
 
   const changeFilters = (patch: Partial<CatalogFilters>) => {
-    setVisibleProducts(PAGE_SIZE);
     setFilters({ ...filters, ...patch });
     setSearchParams(writeCatalogFilters({ ...filters, ...patch }), { replace: true });
   };
@@ -58,7 +54,6 @@ export function CatalogPage() {
 
   const allProducts = products.data ?? [];
   const matches = sortProducts(filterProducts(allProducts, filters), filters.sort);
-  const visible = matches.slice(0, visibleProducts);
   const filterFields = (
     <CatalogFilterFields
       products={allProducts}
@@ -125,21 +120,12 @@ export function CatalogPage() {
               action={<Button onClick={resetFilters}>Filtreleri temizle</Button>}
             />
           ) : (
-            <ul className={gridStyles}>
-              {visible.map((product) => (
-                <li key={product.id}>
-                  <ProductCard
-                    product={product}
-                    isFavorite={favorites.includes(product.id)}
-                    onToggleFavorite={() => toggleFavorite(product.id)}
-                  />
-                </li>
-              ))}
-            </ul>
+            <VirtualProductGrid
+              products={matches}
+              favorites={favorites}
+              onToggleFavorite={toggleFavorite}
+            />
           )}
-          {products.status === 'ready' && visible.length < matches.length ? (
-            <div ref={sentinelRef} className="h-10" />
-          ) : null}
         </section>
       </div>
     </>
