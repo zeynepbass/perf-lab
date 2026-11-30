@@ -30,7 +30,7 @@ import { useSearchParams } from 'react-router';
 
 const gridStyles = 'grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5';
 
-export function CatalogPage() {
+export default function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { favorites, toggleFavorite } = useAppState();
   const products = useRemoteData(loadProducts);

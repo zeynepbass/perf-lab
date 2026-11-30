@@ -1,3 +1,4 @@
+import { toggleItem } from '@/shared/lib/collections';
 import {
   brands,
   categoryIds,
@@ -10,7 +11,6 @@ import {
   type Product,
 } from '@perf-lab/data';
 import { Button, CheckboxField, RangeSlider, RenderProbe } from '@perf-lab/ui';
-import _ from 'lodash';
 
 type CatalogFilterFieldsProps = {
   products: readonly Product[];
@@ -39,7 +39,7 @@ export function CatalogFilterFields({
               hint={formatInteger(counts[category])}
               checked={filters.categories.includes(category)}
               onCheckedChange={() =>
-                onChange({ categories: _.xor(filters.categories, [category]) })
+                onChange({ categories: toggleItem(filters.categories, category) })
               }
             />
           ))}
@@ -51,7 +51,7 @@ export function CatalogFilterFields({
               key={brand}
               label={brand}
               checked={filters.brands.includes(brand)}
-              onCheckedChange={() => onChange({ brands: _.xor(filters.brands, [brand]) })}
+              onCheckedChange={() => onChange({ brands: toggleItem(filters.brands, brand) })}
             />
           ))}
         </fieldset>
