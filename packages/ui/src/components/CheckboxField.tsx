@@ -25,7 +25,11 @@ export function CheckboxField({ label, hint, checked, onCheckedChange }: Checkbo
       </Checkbox.Root>
       <label htmlFor={id} className="flex flex-1 cursor-pointer justify-between gap-2 text-sm">
         <span>{label}</span>
-        {hint ? <span className="readout text-xs text-ink-subtle">{hint}</span> : null}
+        {hint ? (
+          <span aria-hidden="true" className="readout text-xs text-ink-subtle">
+            {hint}
+          </span>
+        ) : null}
       </label>
     </div>
   );
