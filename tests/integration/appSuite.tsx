@@ -125,16 +125,13 @@ export function defineAppSuite({ name, routeTree, createProviders }: AppUnderTes
       async (path) => {
         stubNetwork(() => new Response(null, { status: 500 }));
         const { user } = openApp(path);
-        await user.click(
-          await screen.findByRole('button', { name: 'Yeniden dene' }, { timeout: 4_000 }),
-        );
-        stubNetwork();
-        const [retry] = await screen.findAllByRole(
+        const retry = await screen.findByRole(
           'button',
           { name: 'Yeniden dene' },
           { timeout: 4_000 },
         );
-        if (retry) await user.click(retry);
+        stubNetwork();
+        await user.click(retry);
         await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument(), {
           timeout: 4_000,
         });
