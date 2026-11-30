@@ -111,6 +111,15 @@ importers:
         specifier: ^8.50.0
         version: 8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
 
+  packages/data:
+    dependencies:
+      '@perf-lab/config':
+        specifier: workspace:*
+        version: link:../config
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+
   packages/ui:
     dependencies:
       '@perf-lab/config':
