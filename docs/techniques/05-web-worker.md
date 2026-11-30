@@ -23,7 +23,7 @@ Hesaplama ekranı 50.000 siparişi gruplar ve her grup için bootstrap ile güve
 
 | Metrik                      |     Önce |    Sonra |  Fark |
 | :-------------------------- | -------: | -------: | ----: |
-| INP, hesaplama              | 1.232 ms |     0 ms | −%100 |
+| INP, hesaplama              | 1.232 ms |  < 16 ms |  −%99 |
 | Uzun görev, hesaplama       |        1 |        0 | −%100 |
 | Engelleme süresi, hesaplama | 1.172 ms |     0 ms | −%100 |
 | Katalog → siparişler        | 1.669 ms | 1.544 ms |   −%7 |
