@@ -6,9 +6,10 @@
     <title>perf-lab / yönlendiriliyor</title>
     <script>
       const [, app, rest] = location.pathname.match(/^\/perf-lab\/(naive|optimized)(\/.*)$/) || [];
-      const target = app
-        ? '/perf-lab/' + app + '/?redirect=' + encodeURIComponent(rest + location.search)
-        : '/perf-lab/';
+      const target =
+        app && !location.search.startsWith('?redirect=')
+          ? '/perf-lab/' + app + '/?redirect=' + encodeURIComponent(rest + location.search)
+          : '/perf-lab/';
       location.replace(target);
     </script>
   </head>
