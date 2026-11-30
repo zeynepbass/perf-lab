@@ -1,63 +1,49 @@
 import { loadProducts } from '@/entities/product/api';
 import { CatalogFilterFields } from '@/features/catalog-filters/CatalogFilterFields';
+import { CatalogToolbar } from '@/features/catalog-filters/CatalogToolbar';
 import { VirtualProductGrid } from '@/features/product-grid/VirtualProductGrid';
-import { useAppState } from '@/shared/lib/appState';
 import { LoadError } from '@/shared/lib/LoadError';
 import { useRemoteData } from '@/shared/lib/useRemoteData';
+import { useUrlFilters } from '@/shared/lib/useUrlFilters';
 import {
+  countByCategory,
   defaultCatalogFilters,
   filterProducts,
   formatInteger,
   readCatalogFilters,
   sortProducts,
   writeCatalogFilters,
-  type CatalogFilters,
-  type CatalogSort,
+  type Product,
 } from '@perf-lab/data';
-import {
-  Button,
-  Icon,
-  PageHeader,
-  SearchField,
-  Select,
-  Sheet,
-  SkeletonGrid,
-  StateMessage,
-  type SelectOption,
-} from '@perf-lab/ui';
-import { useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Button, PageHeader, SkeletonGrid, StateMessage } from '@perf-lab/ui';
+import { useCallback, useMemo } from 'react';
 
-const gridStyles = 'grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5';
+const filterCodec = { read: readCatalogFilters, write: writeCatalogFilters };
+const noProducts: readonly Product[] = [];
 
 export default function CatalogPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const { favorites, toggleFavorite } = useAppState();
   const products = useRemoteData(loadProducts);
-  const [filters, setFilters] = useState(() => readCatalogFilters(searchParams));
+  const { filters, changeFilters } = useUrlFilters(filterCodec);
+  const resetFilters = useCallback(() => changeFilters(defaultCatalogFilters), [changeFilters]);
 
-  const sortOptions: SelectOption<CatalogSort>[] = [
-    { value: 'popular', label: 'En popüler' },
-    { value: 'price-asc', label: 'Fiyat: artan' },
-    { value: 'price-desc', label: 'Fiyat: azalan' },
-    { value: 'rating', label: 'Puan' },
-    { value: 'newest', label: 'En yeni' },
-  ];
-
-  const changeFilters = (patch: Partial<CatalogFilters>) => {
-    setFilters({ ...filters, ...patch });
-    setSearchParams(writeCatalogFilters({ ...filters, ...patch }), { replace: true });
-  };
-  const resetFilters = () => changeFilters(defaultCatalogFilters);
+  const allProducts = products.data ?? noProducts;
+  const counts = useMemo(() => countByCategory(allProducts), [allProducts]);
+  const matches = useMemo(
+    () => sortProducts(filterProducts(allProducts, filters), filters.sort),
+    [allProducts, filters],
+  );
+  const { categories, brands, minPrice, maxPrice, inStock } = filters;
+  const selection = useMemo(
+    () => ({ categories, brands, minPrice, maxPrice, inStock }),
+    [categories, brands, minPrice, maxPrice, inStock],
+  );
 
   if (products.status === 'error') return <LoadError onRetry={products.retry} />;
 
-  const allProducts = products.data ?? [];
-  const matches = sortProducts(filterProducts(allProducts, filters), filters.sort);
   const filterFields = (
     <CatalogFilterFields
-      products={allProducts}
-      filters={filters}
+      counts={counts}
+      selection={selection}
       onChange={changeFilters}
       onReset={resetFilters}
     />
@@ -73,34 +59,12 @@ export default function CatalogPage() {
           </>
         }
       />
-      <div className="mb-4 flex flex-wrap gap-2">
-        <SearchField
-          label="Ürün ara"
-          value={filters.query}
-          onValueChange={(query) => changeFilters({ query })}
-          className="min-w-52 flex-1"
-        />
-        <Select
-          label="Sıralama"
-          value={filters.sort}
-          options={sortOptions}
-          onValueChange={(sort) => changeFilters({ sort })}
-          className="flex-1 sm:w-48 sm:flex-none"
-        />
-        <div className="xl:hidden">
-          <Sheet
-            title="Filtreler"
-            trigger={
-              <Button>
-                <Icon name="filter" className="size-4" />
-                Filtreler
-              </Button>
-            }
-          >
-            {filterFields}
-          </Sheet>
-        </div>
-      </div>
+      <CatalogToolbar
+        query={filters.query}
+        sort={filters.sort}
+        onChange={changeFilters}
+        filterFields={filterFields}
+      />
       <div className="grid gap-6 xl:grid-cols-[15rem_minmax(0,1fr)]">
         <aside aria-label="Katalog filtreleri" className="hidden xl:block">
           {filterFields}
@@ -110,7 +74,7 @@ export default function CatalogPage() {
             <SkeletonGrid
               count={12}
               label="Ürünler yükleniyor"
-              className={gridStyles}
+              className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4"
               itemClassName="h-72"
             />
           ) : matches.length === 0 ? (
@@ -120,11 +84,7 @@ export default function CatalogPage() {
               action={<Button onClick={resetFilters}>Filtreleri temizle</Button>}
             />
           ) : (
-            <VirtualProductGrid
-              products={matches}
-              favorites={favorites}
-              onToggleFavorite={toggleFavorite}
-            />
+            <VirtualProductGrid products={matches} />
           )}
         </section>
       </div>
