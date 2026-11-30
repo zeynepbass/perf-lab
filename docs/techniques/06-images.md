@@ -16,6 +16,8 @@ Naive sürüm 210 piksellik kart için 1600x1200 JPEG indirir. `width` ve `heigh
 - Her görsel için sekiz dosya üretilir, derleme çıktısı büyür.
 - AVIF kodlaması yavaştır; sonuç önbellekte saklanır.
 
+- Ürün görselleri çizimden üretildiği için gerçek fotoğraftan daha iyi sıkışır. Görsel aktarımındaki oran gerçek bir katalogda daha düşük olur; yer ayırma ve doğru boyut seçiminin etkisi değişmez.
+
 ## Ölçüm
 
 <!-- measurement:start -->
