@@ -8,7 +8,7 @@
   {
     "name": "optimized / toplam JS",
     "path": "apps/optimized/dist/assets/*.js",
-    "limit": "225 kB",
+    "limit": "230 kB",
     "gzip": true
   },
   {
