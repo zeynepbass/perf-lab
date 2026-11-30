@@ -1,0 +1,26 @@
+name: Lighthouse
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Build
+        run: pnpm build
+      - name: Measure
+        run: pnpm lhci autorun --config=benchmarks/lighthouserc.json
+      - name: Comment
+        if: always()
+        run: node scripts/lighthouse-comment.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
