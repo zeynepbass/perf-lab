@@ -1,0 +1,32 @@
+[
+  {
+    "name": "yavaş / toplam JS",
+    "path": "uygulamalar/yavas/dist/assets/*.js",
+    "limit": "225 kB",
+    "gzip": true
+  },
+  {
+    "name": "hızlı / uygulama JS",
+    "path": ["uygulamalar/hizli/dist/assets/*.js", "!uygulamalar/hizli/dist/assets/*.isci-*.js"],
+    "limit": "225 kB",
+    "gzip": true
+  },
+  {
+    "name": "hızlı / arka plan işçisi",
+    "path": "uygulamalar/hizli/dist/assets/*.isci-*.js",
+    "limit": "35 kB",
+    "gzip": true
+  },
+  {
+    "name": "yavaş / CSS",
+    "path": "uygulamalar/yavas/dist/assets/*.css",
+    "limit": "12 kB",
+    "gzip": true
+  },
+  {
+    "name": "hızlı / CSS",
+    "path": "uygulamalar/hizli/dist/assets/*.css",
+    "limit": "12 kB",
+    "gzip": true
+  }
+]

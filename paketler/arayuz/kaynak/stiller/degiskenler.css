@@ -1,0 +1,86 @@
+:root {
+  --yazi-arayuz: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, sans-serif;
+  --yazi-gosterge: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
+  --bosluk-1: 8px;
+  --bosluk-2: 16px;
+  --bosluk-3: 24px;
+  --bosluk-4: 32px;
+  --bosluk-6: 48px;
+  --bosluk-8: 64px;
+  --hucre-y: 12px;
+  --hucre-x: 16px;
+  --kart-dolgu: 16px;
+  --denetim-y: 40px;
+  --sure-hizli: 120ms;
+  --sure-olagan: 200ms;
+}
+
+:root,
+[data-tema='koyu'] {
+  color-scheme: dark;
+  --zemin: #0e1013;
+  --yuzey: #14171c;
+  --yukselti: #1b1f26;
+  --cukur: #0a0c0e;
+  --cizgi: #2a3039;
+  --cizgi-belirgin: #6b7685;
+  --murekkep: #e8ebef;
+  --murekkep-soluk: #a9b2bd;
+  --murekkep-silik: #8f99a6;
+  --sinyal: #c6f432;
+  --sinyal-murekkep: #0e1013;
+  --sinyal-metin: #c6f432;
+  --sinyal-isaret: #a8d41f;
+  --isi: #ff9a4d;
+  --isi-murekkep: #0e1013;
+  --isi-metin: #ffab6b;
+  --isi-isaret: #f08436;
+  --tehlike: #ff6b6b;
+  --tehlike-metin: #ff8f8f;
+  --olumlu-metin: #7ddc9a;
+}
+
+[data-tema='acik'] {
+  color-scheme: light;
+  --zemin: #eef0ea;
+  --yuzey: #fafbf7;
+  --yukselti: #e6e9e0;
+  --cukur: #dfe3d7;
+  --cizgi: #cdd3c3;
+  --cizgi-belirgin: #7a8370;
+  --murekkep: #14171c;
+  --murekkep-soluk: #454c55;
+  --murekkep-silik: #525a64;
+  --sinyal: #c6f432;
+  --sinyal-murekkep: #0e1013;
+  --sinyal-metin: #435900;
+  --sinyal-isaret: #6a8a00;
+  --isi: #ff9a4d;
+  --isi-murekkep: #0e1013;
+  --isi-metin: #8a3c00;
+  --isi-isaret: #c85f10;
+  --tehlike: #c62828;
+  --tehlike-metin: #a11d1d;
+  --olumlu-metin: #14622f;
+}
+
+[data-surum='yavas'] {
+  --surum: var(--isi);
+  --surum-murekkep: var(--isi-murekkep);
+  --surum-metin: var(--isi-metin);
+  --surum-isaret: var(--isi-isaret);
+}
+
+[data-surum='hizli'] {
+  --surum: var(--sinyal);
+  --surum-murekkep: var(--sinyal-murekkep);
+  --surum-metin: var(--sinyal-metin);
+  --surum-isaret: var(--sinyal-isaret);
+}
+
+[data-yogunluk='sikisik'] {
+  --hucre-y: 6px;
+  --hucre-x: 12px;
+  --kart-dolgu: 12px;
+  --denetim-y: 32px;
+}

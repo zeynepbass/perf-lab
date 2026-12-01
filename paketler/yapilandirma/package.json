@@ -1,0 +1,22 @@
+{
+  "name": "@perf-lab/yapilandirma",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tsconfig/taban.json": "./tsconfig/taban.json",
+    "./tsconfig/react.json": "./tsconfig/react.json",
+    "./eslint": "./eslint/index.mjs",
+    "./vite": "./vite/index.mjs",
+    "./tailwind/onayar.css": "./tailwind/onayar.css"
+  },
+  "dependencies": {
+    "@eslint/js": "^9.39.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^16.0.0",
+    "typescript-eslint": "^8.50.0"
+  }
+}

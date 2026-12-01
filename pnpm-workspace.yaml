@@ -1,0 +1,7 @@
+packages:
+  - uygulamalar/*
+  - paketler/*
+  - olcumler
+onlyBuiltDependencies:
+  - esbuild
+  - sharp

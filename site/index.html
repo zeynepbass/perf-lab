@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="Aynı React uygulamasının yavaş ve iyileştirilmiş sürümü, ölçülmüş sayılarla yan yana"
+    />
+    <link rel="icon" href="./hizli/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./stiller.css" />
+    <title>perf-lab</title>
+  </head>
+  <body>
+    <div class="cetvel" aria-hidden="true"></div>
+    <main>
+      <header class="giris">
+        <svg class="iz" viewBox="0 0 320 64" preserveAspectRatio="xMinYMid" aria-hidden="true">
+          <path class="iz-yavas" d="M0 32h30l12-26l16 52l14-40l12 22l16-34l14 44l12-18h24" />
+          <path class="iz-hizli" d="M160 32h52l6-12l8 24l6-16l4 4h84" />
+        </svg>
+        <h1>Aynı uygulama, iki sürüm. Fark ölçüldü.</h1>
+        <p>
+          10.000 ürün ve 50.000 siparişle çalışan bir React uygulaması. Bir sürümü bilerek yavaş
+          yazıldı, diğeri sekiz teknikle iyileştirildi.
+        </p>
+      </header>
+      <nav class="surumler" aria-label="Sürümler">
+        <a class="surum yavas" href="./yavas/">
+          <strong>Yavaş</strong>
+          <span>Her şey ana iş parçacığında, her şey tek dosyada</span>
+        </a>
+        <a class="surum hizli" href="./hizli/">
+          <strong>Hızlı</strong>
+          <span>Sanallaştırılmış, bölünmüş, arka plana taşınmış</span>
+        </a>
+      </nav>
+      <section aria-labelledby="sonuclar-baslik">
+        <h2 id="sonuclar-baslik">Ölçüm</h2>
+        {{sonuclar}}
+      </section>
+      <footer>
+        <a href="https://github.com/zeynepbass/perf-lab">Kaynak kod</a>
+        <a href="./storybook/">Storybook</a>
+      </footer>
+    </main>
+  </body>
+</html>

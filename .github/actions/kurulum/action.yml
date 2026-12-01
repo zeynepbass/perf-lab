@@ -1,0 +1,16 @@
+name: Kurulum
+description: pnpm, Node.js ve çalışma alanı bağımlılıklarını kurar
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+    - uses: actions/cache@v6
+      with:
+        path: .cache/varliklar
+        key: varliklar-${{ hashFiles('betikler/varlik-uret.mjs', 'betikler/urun-cizimi.mjs', 'paketler/veri/kaynak/ureticiler/*.ts', 'pnpm-lock.yaml') }}

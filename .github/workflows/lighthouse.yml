@@ -1,0 +1,26 @@
+name: Lighthouse
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/kurulum
+      - name: Derleme
+        run: pnpm derle
+      - name: Ölçüm
+        run: pnpm lhci autorun --config=olcumler/lighthouse.json
+      - name: Yorum
+        if: always()
+        run: node betikler/lighthouse-yorumu.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}

@@ -1,0 +1,79 @@
+{
+  "name": "perf-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Zeynep Baş",
+  "packageManager": "pnpm@10.18.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "varliklar": "tsx betikler/varlik-uret.mjs",
+    "gelistir": "pnpm varliklar && pnpm --parallel --filter \"./uygulamalar/*\" gelistir",
+    "gelistir:yavas": "pnpm varliklar && pnpm --filter @perf-lab/yavas gelistir",
+    "gelistir:hizli": "pnpm varliklar && pnpm --filter @perf-lab/hizli gelistir",
+    "derle": "pnpm varliklar && pnpm --filter \"./uygulamalar/*\" derle && node betikler/siteyi-kur.mjs",
+    "sun": "node olcumler/sun.mjs",
+    "temizlik": "node betikler/temizlik-taramasi.mjs",
+    "denetle": "eslint . && prettier --check .",
+    "bicimle": "prettier --write .",
+    "tip-denetimi": "pnpm -r tip-denetimi && tsc -p testler/tsconfig.json",
+    "test": "vitest run --coverage",
+    "test:izle": "vitest",
+    "uctan-uca": "playwright test",
+    "boyut": "size-limit",
+    "olc": "pnpm --filter @perf-lab/olcumler olc",
+    "olc:tablo": "node betikler/tablo-uret.mjs",
+    "ekran-goruntuleri": "node betikler/ekran-goruntuleri.mjs",
+    "vitrin": "pnpm --filter @perf-lab/arayuz vitrin",
+    "vitrin:derle": "pnpm --filter @perf-lab/arayuz vitrin:derle"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md,yml,yaml,html}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^20.5.3",
+    "@commitlint/config-conventional": "^20.5.3",
+    "@lhci/cli": "^0.15.1",
+    "@perf-lab/yapilandirma": "workspace:*",
+    "@perf-lab/veri": "workspace:*",
+    "@perf-lab/arayuz": "workspace:*",
+    "@playwright/test": "1.65.1",
+    "@size-limit/file": "^11.2.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^9.39.5",
+    "geist": "^1.9.2",
+    "husky": "^9.1.7",
+    "jetbrains-mono": "^1.0.6",
+    "jsdom": "^26.1.0",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7",
+    "sharp": "^0.35.6",
+    "size-limit": "^11.2.0",
+    "subset-font": "^2.9.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}

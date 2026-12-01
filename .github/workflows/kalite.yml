@@ -1,0 +1,64 @@
+name: Kalite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: kalite-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  kalite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/kurulum
+      - name: Temizlik taraması
+        run: pnpm temizlik
+      - name: Kod denetimi
+        run: pnpm denetle
+      - name: Tip denetimi
+        run: pnpm tip-denetimi
+      - name: Kapsamlı test
+        run: pnpm test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kapsam
+          path: coverage
+
+  derleme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/kurulum
+      - name: Derleme
+        run: pnpm derle
+      - name: Paket bütçesi
+        run: pnpm boyut
+      - name: Storybook derlemesi
+        run: pnpm vitrin:derle
+
+  uctan-uca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/kurulum
+      - name: Tarayıcı kurulumu
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Derleme
+        run: pnpm derle
+      - name: Uçtan uca test
+        run: pnpm uctan-uca
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-raporu
+          path: playwright-report

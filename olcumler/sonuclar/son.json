@@ -1,0 +1,71 @@
+{
+  "olcumZamani": "2026-11-30T23:32:41.670Z",
+  "ortam": {
+    "gorunumAlani": {
+      "genislik": 1440,
+      "yukseklik": 900
+    },
+    "islemciYavaslatmasi": 4,
+    "agGecikmesi": 40,
+    "indirmeMbps": 10,
+    "kosular": 5,
+    "tarayici": "Chromium 159.0.8154.6",
+    "islemci": "Apple M1"
+  },
+  "sonuclar": {
+    "yavas": {
+      "ttfb": 40.8,
+      "katalogFcp": 604,
+      "katalogLcp": 2896,
+      "katalogCls": 0.276,
+      "katalogTbt": 227,
+      "katalogUzunGorevler": 3,
+      "katalogAktarimi": 5573.873,
+      "ilkJs": 210.857,
+      "yaziTipiAktarimi": 316.103,
+      "katalogDom": 2996,
+      "aramaInp": 192,
+      "aramaUzunGorevler": 18,
+      "aramaCizimleri": 2000,
+      "favoriInp": 96,
+      "favoriCizimleri": 200,
+      "kaydirilanDom": 25396,
+      "ayrintiLcp": 1476,
+      "ayrintiCls": 0.07,
+      "ayrintiGorselleri": 399.436,
+      "hesaplamaInp": 1008,
+      "hesaplamaUzunGorevler": 1,
+      "hesaplamaTbt": 949,
+      "panoyaGecis": 1269.4,
+      "katalogaDonus": 229.1,
+      "toplamJs": 210.638
+    },
+    "hizli": {
+      "ttfb": 40.7,
+      "katalogFcp": 436,
+      "katalogLcp": 1076,
+      "katalogCls": 0,
+      "katalogTbt": 206,
+      "katalogUzunGorevler": 3,
+      "katalogAktarimi": 602.954,
+      "ilkJs": 203.412,
+      "yaziTipiAktarimi": 82.523,
+      "katalogDom": 547,
+      "aramaInp": 24,
+      "aramaUzunGorevler": 0,
+      "aramaCizimleri": 74,
+      "favoriInp": 48,
+      "favoriCizimleri": 1,
+      "kaydirilanDom": 687,
+      "ayrintiLcp": 864,
+      "ayrintiCls": 0,
+      "ayrintiGorselleri": 5.901,
+      "hesaplamaInp": 0,
+      "hesaplamaUzunGorevler": 0,
+      "hesaplamaTbt": 0,
+      "panoyaGecis": 399.3,
+      "katalogaDonus": 139.9,
+      "toplamJs": 245.652
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "node olcumler/sun.mjs",
+      "startServerReadyPattern": "perf-lab",
+      "url": [
+        "http://127.0.0.1:4173/perf-lab/yavas/",
+        "http://127.0.0.1:4173/perf-lab/hizli/",
+        "http://127.0.0.1:4173/perf-lab/yavas/pano/",
+        "http://127.0.0.1:4173/perf-lab/hizli/pano/"
+      ],
+      "numberOfRuns": 3,
+      "settings": { "preset": "desktop", "chromeFlags": "--headless=new --no-sandbox" }
+    },
+    "assert": {
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": ".*/hizli/.*",
+          "assertions": {
+            "categories:accessibility": ["error", { "minScore": 0.95 }],
+            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }]
+          }
+        }
+      ]
+    },
+    "upload": { "target": "filesystem", "outputDir": ".lighthouseci/rapor" }
+  }
+}

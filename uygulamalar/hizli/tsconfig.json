@@ -1,0 +1,8 @@
+{
+  "extends": "@perf-lab/yapilandirma/tsconfig/react.json",
+  "compilerOptions": {
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
+    "paths": { "@/*": ["./kaynak/*"] }
+  },
+  "include": ["kaynak", "vite.config.ts"]
+}

@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '@perf-lab/yapilandirma/tailwind/onayar.css';
+@import './degiskenler.css';
+@import './taban.css';
+@source '../';

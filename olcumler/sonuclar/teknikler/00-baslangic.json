@@ -1,0 +1,44 @@
+{
+  "olcumZamani": "2026-11-30T22:38:32.244Z",
+  "ortam": {
+    "gorunumAlani": {
+      "genislik": 1440,
+      "yukseklik": 900
+    },
+    "islemciYavaslatmasi": 4,
+    "agGecikmesi": 40,
+    "indirmeMbps": 10,
+    "kosular": 3,
+    "tarayici": "Chromium 159.0.8154.6",
+    "islemci": "Apple M1"
+  },
+  "sonuclar": {
+    "hizli": {
+      "ttfb": 42.1,
+      "katalogFcp": 644,
+      "katalogLcp": 2916,
+      "katalogCls": 0.276,
+      "katalogTbt": 264,
+      "katalogUzunGorevler": 3,
+      "katalogAktarimi": 5572.805,
+      "ilkJs": 210.813,
+      "yaziTipiAktarimi": 316.103,
+      "katalogDom": 2996,
+      "aramaInp": 200,
+      "aramaUzunGorevler": 18,
+      "aramaCizimleri": 2000,
+      "favoriInp": 104,
+      "favoriCizimleri": 200,
+      "kaydirilanDom": 25396,
+      "ayrintiLcp": 1512,
+      "ayrintiCls": 0.07,
+      "ayrintiGorselleri": 399.076,
+      "hesaplamaInp": 1024,
+      "hesaplamaUzunGorevler": 1,
+      "hesaplamaTbt": 966,
+      "panoyaGecis": 1300,
+      "katalogaDonus": 243.2,
+      "toplamJs": 210.594
+    }
+  }
+}

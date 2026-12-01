@@ -1,0 +1,18 @@
+{
+  "name": "@perf-lab/veri",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./kaynak/index.ts",
+    "./ureticiler": "./kaynak/ureticiler/index.ts"
+  },
+  "scripts": {
+    "tip-denetimi": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@perf-lab/yapilandirma": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

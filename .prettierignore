@@ -1,0 +1,9 @@
+dist
+coverage
+storybook-static
+pnpm-lock.yaml
+.site
+.cache
+olcumler/sonuclar
+uygulamalar/*/sabit
+README.md

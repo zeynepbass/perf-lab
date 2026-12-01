@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr" data-surum="hizli" data-tema="koyu" data-yogunluk="rahat">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0e1013" />
+    <meta
+      name="description"
+      content="Laboratuvar ekipmanı kataloğunun sekiz teknikle iyileştirilmiş sürümü"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/yazi-tipleri/alt-kume/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>perf-lab / hızlı</title>
+    <script>
+      try {
+        const ayarlar = JSON.parse(localStorage.getItem('perf-lab:ayarlar')) || {};
+        if (ayarlar.tema === 'acik') document.documentElement.dataset.tema = 'acik';
+        if (ayarlar.yogunluk === 'sikisik') document.documentElement.dataset.yogunluk = 'sikisik';
+      } catch {
+        document.documentElement.dataset.tema = 'koyu';
+      }
+    </script>
+  </head>
+  <body>
+    <div id="kok"></div>
+    <script type="module" src="/kaynak/uygulama/ana.tsx"></script>
+  </body>
+</html>
